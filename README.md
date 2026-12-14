@@ -22,7 +22,7 @@ docker compose -f dev/docker-compose.yml up -d
 bash dev/setup.sh
 ```
 
-WordPress is at http://localhost:8383 (admin / admin, local only). The plugin talks to a Komplian API at `http://host.docker.internal:4383` and sends the browser to an app at `http://localhost:3383`. Change them with `KOMPLIAN_API_URL` and `KOMPLIAN_APP_URL` in the environment of the `wordpress` service, or define them in `wp-config.php`.
+WordPress is at http://localhost:8383 (admin / admin, local only). The plugin talks to a Komplian API at `http://host.docker.internal:4383`, loads the chat in visitors' browsers from `http://localhost:4383` (the same API, at the address the browser can reach) and sends the browser to an app at `http://localhost:3383`. Change them with `KOMPLIAN_API_URL`, `KOMPLIAN_PUBLIC_API_URL` and `KOMPLIAN_APP_URL` in the environment of the `wordpress` service, or define them in `wp-config.php`.
 
 `dev/setup.sh` also installs Yoast SEO and [Plugin Check](https://wordpress.org/plugins/plugin-check/).
 

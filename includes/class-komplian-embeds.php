@@ -195,7 +195,7 @@ class Komplian_Embeds {
 		if ( ! $snapshot || empty( $snapshot['chat']['widget_id'] ) ) {
 			return;
 		}
-		wp_enqueue_script( 'komplian-widget', untrailingslashit( KOMPLIAN_API_URL ) . '/widget.js', array(), null, array( 'in_footer' => true, 'strategy' => 'async' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Komplian serves the current widget.
+		wp_enqueue_script( 'komplian-widget', untrailingslashit( KOMPLIAN_PUBLIC_API_URL ) . '/widget.js', array(), null, array( 'in_footer' => true, 'strategy' => 'async' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Komplian serves the current widget.
 	}
 
 	/**

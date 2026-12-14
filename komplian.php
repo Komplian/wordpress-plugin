@@ -33,6 +33,13 @@ if ( ! defined( 'KOMPLIAN_API_URL' ) ) {
 if ( ! defined( 'KOMPLIAN_APP_URL' ) ) {
 	define( 'KOMPLIAN_APP_URL', 'https://app.komplian.com' );
 }
+/*
+ * Where visitors' browsers load the chat from. The same API, unless the site
+ * reaches Komplian at an address browsers cannot (a WordPress in a container).
+ */
+if ( ! defined( 'KOMPLIAN_PUBLIC_API_URL' ) ) {
+	define( 'KOMPLIAN_PUBLIC_API_URL', KOMPLIAN_API_URL );
+}
 
 require_once KOMPLIAN_DIR . 'includes/class-komplian-api.php';
 require_once KOMPLIAN_DIR . 'includes/class-komplian-service-user.php';
