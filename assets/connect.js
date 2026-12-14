@@ -12,20 +12,37 @@
 	var NAME = 'komplian-connect';
 	var settings = window.komplianConnect || {};
 
-	// 1. This page, loaded inside Komplian's window after the connection: show the result in the
-	// tab that opened it, and close. Only to a wp-admin page of this same site.
-	if ( window.name === NAME && window.opener && ! window.opener.closed ) {
-		var mine = false;
+	// 1. This page, back from Komplian with the result (komplian_notice), inside Komplian's window:
+	// show the result in the wp-admin tab that is waiting for it, and close. Two ways, because signing in
+	// with Google or Microsoft inside the window cuts the window's link to its opener (their pages send
+	// Cross-Origin-Opener-Policy, and the window name is cleared with it): the opener when there is
+	// still one, else a message to the waiting tab of this same site. Nobody waiting (the same-tab
+	// fallback, a tab opened by hand): nothing happens and this page shows the result itself.
+	var result = /[?&]komplian_notice=/.test( window.location.search );
+	if ( result ) {
+		var opener = null;
 		try {
-			mine = window.opener.location.origin === window.location.origin;
+			opener = window.opener && ! window.opener.closed && window.opener.location.origin === window.location.origin ? window.opener : null;
 		} catch ( e ) {
-			mine = false;
+			opener = null;
 		}
-		if ( mine ) {
-			window.opener.location.assign( window.location.href );
-			window.name = '';
+		if ( opener ) {
+			opener.location.assign( window.location.href );
 			window.close();
 			return;
+		}
+		if ( 'BroadcastChannel' in window ) {
+			var told = new BroadcastChannel( NAME );
+			told.onmessage = function ( event ) {
+				if ( event.data && 'received' === event.data.type ) {
+					told.close();
+					window.close();
+				}
+			};
+			told.postMessage( { type: 'result', href: window.location.href } );
+			window.setTimeout( function () {
+				told.close();
+			}, 3000 );
 		}
 	}
 
@@ -57,6 +74,32 @@
 	}
 
 	var popup = null;
+	var channel = null;
+
+	// The window's result, when the window lost its link to this tab (see 1.). Only a page of this site.
+	function listen() {
+		if ( channel || ! ( 'BroadcastChannel' in window ) ) {
+			return;
+		}
+		channel = new BroadcastChannel( NAME );
+		channel.onmessage = function ( event ) {
+			var data = event.data || {};
+			if ( 'result' !== data.type || 'string' !== typeof data.href ) {
+				return;
+			}
+			var target;
+			try {
+				target = new URL( data.href );
+			} catch ( e ) {
+				return;
+			}
+			if ( target.origin !== window.location.origin || target.pathname !== window.location.pathname ) {
+				return;
+			}
+			channel.postMessage( { type: 'received' } );
+			window.location.assign( target.href );
+		};
+	}
 	form.addEventListener( 'submit', function () {
 		popup = window.open( '', NAME, centred( 520, 760 ) );
 		if ( ! popup ) {
@@ -65,6 +108,7 @@
 			return;
 		}
 		form.setAttribute( 'target', NAME );
+		listen();
 		try {
 			popup.focus();
 		} catch ( e ) {}
@@ -81,7 +125,8 @@
 		var watch = window.setInterval( function () {
 			if ( ! popup || popup.closed ) {
 				window.clearInterval( watch );
-				// Closed without connecting (a connection reloads this tab before closing it).
+				// Closed, or the link to it was cut by a sign-in with Google: stop waiting visibly, but keep
+				// listening (listen()) in case the window still brings the result.
 				idle();
 			}
 		}, 500 );
