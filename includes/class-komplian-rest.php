@@ -48,6 +48,8 @@ class Komplian_Rest {
 				'version'     => KOMPLIAN_VERSION,
 				'home'        => home_url(),
 				'name'        => get_bloginfo( 'name' ),
+				// The Site Icon (Appearance → Customize → Site Identity), so Komplian shows the site as its owner knows it.
+				'icon'        => get_site_icon_url( 192 ),
 				'woocommerce' => class_exists( 'WooCommerce' ),
 				'seo'         => Komplian_Connection::seo_plugin(),
 			)
