@@ -87,6 +87,21 @@ class Komplian_Connection {
 	}
 
 	/**
+	 * Whether Rank Math is the SEO plugin that would show the article's SEO but
+	 * waits for its own setup: until somebody connects an account or skips that
+	 * step in its wizard, Rank Math prints nothing in the page, so the title and
+	 * description Komplian wrote are kept but not shown.
+	 *
+	 * @return bool
+	 */
+	public static function rank_math_needs_setup() {
+		if ( 'rank_math' !== self::seo_plugin() || ! is_callable( array( '\RankMath\Helper', 'is_invalid_registration' ) ) ) {
+			return false;
+		}
+		return (bool) call_user_func( array( '\RankMath\Helper', 'is_invalid_registration' ) );
+	}
+
+	/**
 	 * The settings page's address.
 	 *
 	 * @return string

@@ -59,6 +59,10 @@ Yes. You can start a free trial at komplian.com.
 
 Settings → Komplian says why. Usually application passwords are turned off: a security plugin or your host turned them off, or your site is not on https. The chat, the forms and the calendars work anyway.
 
+= I use Rank Math and my pages show no SEO title =
+
+Rank Math shows nothing until you finish its setup wizard (connect a Rank Math account or skip that step). The title and description Komplian writes are kept and show once it is set up. Settings → Komplian warns you while it is not.
+
 = What happens to the posts if I disconnect? =
 
 Nothing: they stay where they are, and so does the «Komplian» user that wrote them.

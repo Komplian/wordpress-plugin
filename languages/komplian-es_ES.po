@@ -1,16 +1,14 @@
-# Copyright (C) 2026 Komplian
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Language: es_ES\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
 "Language-Team: Spanish\n"
 "Last-Translator: Komplian\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-14 12:30+0100\n"
+"PO-Revision-Date: 2026-12-14T16:12:16+00:00\n"
 "POT-Creation-Date: 2026-12-14T11:19:09+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Komplian 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/komplian\n"
 "X-Domain: komplian\n"
@@ -208,39 +206,47 @@ msgstr "Instala Yoast SEO o Rank Math y cada artículo tendrá también su títu
 msgid "Each article also gets its SEO title and description in your SEO plugin."
 msgstr "Cada artículo tiene también su título y descripción SEO en tu plugin de SEO."
 
-#: includes/class-komplian-admin.php:245
+#: includes/class-komplian-admin.php:240
+msgid "Rank Math is not set up yet, so your pages show no SEO title or description, not even the ones Komplian writes. Finish its setup wizard (connect a Rank Math account or skip that step) and they will show."
+msgstr "Rank Math aún no está configurado, así que tus páginas no muestran ningún título ni descripción para Google, tampoco los que escribe Komplian. Termina su asistente (conecta una cuenta de Rank Math o salta ese paso) y aparecerán."
+
+#: includes/class-komplian-admin.php:242
+msgid "Open the Rank Math wizard"
+msgstr "Abrir el asistente de Rank Math"
+
+#: includes/class-komplian-admin.php:253
 msgid "Shop"
 msgstr "Tienda"
 
-#: includes/class-komplian-admin.php:246
+#: includes/class-komplian-admin.php:254
 msgid "Connect WooCommerce in Komplian (Integrations → WooCommerce) and the AI agent answers about your products and orders."
 msgstr "Conecta WooCommerce en Komplian (Integraciones → WooCommerce) y el agente de IA responde sobre tus productos y pedidos."
 
-#: includes/class-komplian-admin.php:247
+#: includes/class-komplian-admin.php:255
 msgid "Connect the shop in Komplian"
 msgstr "Conectar la tienda en Komplian"
 
-#: includes/class-komplian-admin.php:255
+#: includes/class-komplian-admin.php:263
 msgid "Read again from Komplian"
 msgstr "Leer de nuevo desde Komplian"
 
-#: includes/class-komplian-admin.php:257
+#: includes/class-komplian-admin.php:265
 msgid "Disconnect this site from Komplian? Your posts stay where they are."
 msgstr "¿Desconectar esta web de Komplian? Tus entradas siguen donde están."
 
-#: includes/class-komplian-admin.php:260
+#: includes/class-komplian-admin.php:268
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: includes/class-komplian-connection.php:139
+#: includes/class-komplian-connection.php:154
 msgid "You cannot connect this site."
 msgstr "No puedes conectar esta web."
 
-#: includes/class-komplian-connection.php:356
+#: includes/class-komplian-connection.php:371
 msgid "You cannot do this."
 msgstr "No puedes hacer esto."
 
-#: includes/class-komplian-connection.php:395
+#: includes/class-komplian-connection.php:410
 msgid "You cannot disconnect this site."
 msgstr "No puedes desconectar esta web."
 

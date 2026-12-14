@@ -235,6 +235,14 @@ class Komplian_Admin {
 					);
 					?>
 				</p>
+				<?php if ( Komplian_Connection::rank_math_needs_setup() ) : ?>
+					<p class="komplian-warning">
+						<?php esc_html_e( 'Rank Math is not set up yet, so your pages show no SEO title or description, not even the ones Komplian writes. Finish its setup wizard (connect a Rank Math account or skip that step) and they will show.', 'komplian' ); ?>
+						<?php if ( current_user_can( 'manage_options' ) ) : ?>
+							<a href="<?php echo esc_url( admin_url( 'admin.php?page=rank-math-registration' ) ); ?>"><?php esc_html_e( 'Open the Rank Math wizard', 'komplian' ); ?></a>
+						<?php endif; ?>
+					</p>
+				<?php endif; ?>
 			<?php else : ?>
 				<p><?php echo esc_html( self::blog_reason( isset( $blog['reason'] ) ? $blog['reason'] : '' ) ); ?></p>
 			<?php endif; ?>
