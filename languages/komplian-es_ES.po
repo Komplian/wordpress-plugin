@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Spanish\n"
 "Last-Translator: Komplian\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-14T16:12:16+00:00\n"
+"PO-Revision-Date: 2026-12-14T19:33:09+00:00\n"
 "POT-Creation-Date: 2026-12-14T11:19:09+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Komplian 1.0.0\n"
@@ -250,23 +250,28 @@ msgstr "No puedes hacer esto."
 msgid "You cannot disconnect this site."
 msgstr "No puedes desconectar esta web."
 
-#: includes/class-komplian-embeds.php:172
+#: includes/class-komplian-embeds.php:202
 #: assets/editor.js:30
 msgid "Contact us"
 msgstr "Contactar"
 
-#: includes/class-komplian-embeds.php:172
+#: includes/class-komplian-embeds.php:202
 #: assets/editor.js:38
 msgid "Book a time"
 msgstr "Pedir cita"
 
-#: includes/class-komplian-seo.php:40
-msgid "SEO title and description, written into Yoast SEO or Rank Math."
-msgstr "Título y descripción SEO, escritos en Yoast SEO o Rank Math."
+#: includes/class-komplian-languages.php:40
+msgid "The article's language, filed in Polylang or WPML when the site has it."
+msgstr "El idioma del artículo, que se asigna en Polylang o WPML si el sitio lo tiene."
 
+#: includes/class-komplian-languages.php:81
 #: includes/class-komplian-seo.php:86
 msgid "You cannot edit this post."
 msgstr "No puedes editar esta entrada."
+
+#: includes/class-komplian-seo.php:40
+msgid "SEO title and description, written into Yoast SEO or Rank Math."
+msgstr "Título y descripción SEO, escritos en Yoast SEO o Rank Math."
 
 #: includes/class-komplian-service-user.php:96
 msgid "Publishes the articles you approve in Komplian. It cannot log in: Komplian uses it only through its application password."

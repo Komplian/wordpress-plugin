@@ -63,6 +63,10 @@ Settings → Komplian says why. Usually application passwords are turned off: a 
 
 Rank Math shows nothing until you finish its setup wizard (connect a Rank Math account or skip that step). The title and description Komplian writes are kept and show once it is set up. Settings → Komplian warns you while it is not.
 
+= My site is in several languages (Polylang, WPML) =
+
+The chat, forms and calendars open in the language of the page they are on. Each article Komplian publishes is filed in its own language when your site has it; otherwise it goes in your default language.
+
 = What happens to the posts if I disconnect? =
 
 Nothing: they stay where they are, and so does the «Komplian» user that wrote them.

@@ -46,6 +46,7 @@ require_once KOMPLIAN_DIR . 'includes/class-komplian-service-user.php';
 require_once KOMPLIAN_DIR . 'includes/class-komplian-connection.php';
 require_once KOMPLIAN_DIR . 'includes/class-komplian-embeds.php';
 require_once KOMPLIAN_DIR . 'includes/class-komplian-seo.php';
+require_once KOMPLIAN_DIR . 'includes/class-komplian-languages.php';
 require_once KOMPLIAN_DIR . 'includes/class-komplian-rest.php';
 require_once KOMPLIAN_DIR . 'includes/class-komplian-admin.php';
 
@@ -53,6 +54,7 @@ Komplian_Service_User::init();
 Komplian_Connection::init();
 Komplian_Embeds::init();
 Komplian_Seo::init();
+Komplian_Languages::init();
 Komplian_Rest::init();
 Komplian_Admin::init();
 

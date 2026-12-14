@@ -192,6 +192,11 @@ class Komplian_Embeds {
 		}
 		$meta = self::KINDS[ $kind ];
 		self::enqueue( $kind );
+		$language = self::page_language();
+		if ( $language ) {
+			// The page's language, as the chat gets it: Komplian's page opens in it unless the visitor chose one.
+			$url = add_query_arg( 'kp_lang', $language, $url );
+		}
 
 		if ( 'button' === $display ) {
 			$label = '' !== trim( (string) $label ) ? $label : ( 'form' === $kind ? __( 'Contact us', 'komplian' ) : __( 'Book a time', 'komplian' ) );
@@ -238,11 +243,22 @@ class Komplian_Embeds {
 		if ( ! $snapshot || empty( $snapshot['chat']['widget_id'] ) ) {
 			return $tag;
 		}
-		$language = strtolower( substr( get_locale(), 0, 2 ) );
+		$language = self::page_language();
 		$extra    = sprintf( ' data-widget-id="%s"', esc_attr( $snapshot['chat']['widget_id'] ) );
-		if ( in_array( $language, array( 'es', 'en' ), true ) ) {
+		if ( $language ) {
 			$extra .= sprintf( ' data-language="%s"', esc_attr( $language ) );
 		}
 		return preg_replace( '/<script\b/', '<script' . $extra, $tag, 1 );
+	}
+
+	/**
+	 * The language of the page being drawn, when Komplian speaks it. On a site in
+	 * several languages (Polylang, WPML) it is each page's own: they set the locale.
+	 *
+	 * @return string es, en, or '' for any other.
+	 */
+	public static function page_language() {
+		$language = strtolower( substr( get_locale(), 0, 2 ) );
+		return in_array( $language, array( 'es', 'en' ), true ) ? $language : '';
 	}
 }
