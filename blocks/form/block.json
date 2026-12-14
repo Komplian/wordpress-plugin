@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "komplian/form",
+	"title": "Komplian form",
+	"category": "embed",
+	"icon": "feedback",
+	"description": "One of your Komplian forms, in the page or behind a button.",
+	"keywords": [ "form", "contact", "komplian" ],
+	"textdomain": "komplian",
+	"attributes": {
+		"slug": { "type": "string", "default": "" },
+		"display": { "type": "string", "enum": [ "inline", "button" ], "default": "inline" },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "komplian-editor"
+}

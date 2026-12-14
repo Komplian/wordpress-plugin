@@ -1,0 +1,61 @@
+.komplian .komplian-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	max-width: 720px;
+	margin: 16px 0;
+	padding: 4px 24px 16px;
+}
+
+.komplian .komplian-card h2 {
+	font-size: 15px;
+	margin: 16px 0 8px;
+}
+
+.komplian .komplian-list {
+	list-style: disc;
+	padding-left: 20px;
+}
+
+.komplian .komplian-role {
+	margin: 16px 0;
+}
+
+.komplian .komplian-role legend {
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.komplian .komplian-status {
+	align-items: center;
+	display: flex;
+	font-size: 14px;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.komplian .komplian-dot {
+	background: #10b981;
+	border-radius: 50%;
+	display: inline-block;
+	height: 8px;
+	width: 8px;
+}
+
+.komplian .komplian-warning {
+	color: #b45309;
+}
+
+.komplian .komplian-embeds {
+	margin: 8px 0;
+}
+
+.komplian .komplian-embeds td:first-child {
+	width: 40%;
+}
+
+.komplian .komplian-actions {
+	display: flex;
+	gap: 8px;
+	max-width: 720px;
+}

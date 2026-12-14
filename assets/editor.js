@@ -1,0 +1,145 @@
+/**
+ * The Komplian form and Komplian calendar blocks in the editor.
+ *
+ * Plain JavaScript on WordPress's own globals, with no build step: what the
+ * directory publishes is what runs. The page itself is drawn by PHP (the same
+ * function as the shortcodes) and by Komplian's embed scripts.
+ */
+( function ( wp ) {
+	'use strict';
+
+	var el = wp.element.createElement;
+	var __ = wp.i18n.__;
+	var registerBlockType = wp.blocks.registerBlockType;
+	var useBlockProps = wp.blockEditor.useBlockProps;
+	var InspectorControls = wp.blockEditor.InspectorControls;
+	var Placeholder = wp.components.Placeholder;
+	var PanelBody = wp.components.PanelBody;
+	var SelectControl = wp.components.SelectControl;
+	var TextControl = wp.components.TextControl;
+	var ExternalLink = wp.components.ExternalLink;
+
+	var data = window.komplianEditor || { connected: false, settingsUrl: '', forms: [], calendars: [] };
+
+	var KINDS = {
+		form: {
+			list: data.forms || [],
+			title: __( 'Komplian form', 'komplian' ),
+			pick: __( 'Form', 'komplian' ),
+			none: __( 'Your workspace has no published forms yet. Publish one in Komplian, then come back.', 'komplian' ),
+			button: __( 'Contact us', 'komplian' ),
+			icon: 'feedback'
+		},
+		calendar: {
+			list: data.calendars || [],
+			title: __( 'Komplian calendar', 'komplian' ),
+			pick: __( 'Calendar', 'komplian' ),
+			none: __( 'Your workspace has no booking calendars yet. Create one in Komplian, then come back.', 'komplian' ),
+			button: __( 'Book a time', 'komplian' ),
+			icon: 'calendar-alt'
+		}
+	};
+
+	function controls( kind, attributes, setAttributes ) {
+		var meta = KINDS[ kind ];
+		var options = [ { value: '', label: __( 'Choose…', 'komplian' ) } ].concat(
+			meta.list.map( function ( item ) {
+				return { value: item.slug, label: item.label };
+			} )
+		);
+		var children = [
+			el( SelectControl, {
+				key: 'slug',
+				label: meta.pick,
+				value: attributes.slug,
+				options: options,
+				onChange: function ( slug ) {
+					setAttributes( { slug: slug } );
+				},
+				__nextHasNoMarginBottom: true
+			} ),
+			el( SelectControl, {
+				key: 'display',
+				label: __( 'How it shows', 'komplian' ),
+				value: attributes.display,
+				options: [
+					{ value: 'inline', label: __( 'In the page', 'komplian' ) },
+					{ value: 'button', label: __( 'A button that opens it over the page', 'komplian' ) }
+				],
+				onChange: function ( display ) {
+					setAttributes( { display: display } );
+				},
+				__nextHasNoMarginBottom: true
+			} )
+		];
+		if ( attributes.display === 'button' ) {
+			children.push(
+				el( TextControl, {
+					key: 'label',
+					label: __( 'Button text', 'komplian' ),
+					value: attributes.label,
+					placeholder: meta.button,
+					onChange: function ( label ) {
+						setAttributes( { label: label } );
+					},
+					__nextHasNoMarginBottom: true
+				} )
+			);
+		}
+		return children;
+	}
+
+	function edit( kind ) {
+		return function ( props ) {
+			var meta = KINDS[ kind ];
+			var attributes = props.attributes;
+			var blockProps = useBlockProps();
+			var chosen = meta.list.filter( function ( item ) {
+				return item.slug === attributes.slug;
+			} )[ 0 ];
+			var body;
+
+			if ( ! data.connected ) {
+				body = el(
+					'p',
+					null,
+					__( 'Connect this site to Komplian first (Settings → Komplian).', 'komplian' ),
+					data.settingsUrl ? ' ' : null,
+					data.settingsUrl ? el( ExternalLink, { href: data.settingsUrl }, __( 'Open the settings', 'komplian' ) ) : null
+				);
+			} else if ( ! meta.list.length ) {
+				body = el( 'p', null, meta.none );
+			} else if ( chosen ) {
+				body = el(
+					'p',
+					null,
+					attributes.display === 'button'
+						? el( 'span', { className: 'wp-block-button__link wp-element-button' }, attributes.label || meta.button )
+						: el( 'strong', null, chosen.label )
+				);
+			} else {
+				body = el( 'div', { style: { minWidth: '260px' } }, controls( kind, attributes, props.setAttributes ) );
+			}
+
+			return el(
+				'div',
+				blockProps,
+				el(
+					InspectorControls,
+					null,
+					el( PanelBody, { title: meta.title }, data.connected && meta.list.length ? controls( kind, attributes, props.setAttributes ) : null )
+				),
+				el( Placeholder, { icon: meta.icon, label: meta.title }, body )
+			);
+		};
+	}
+
+	Object.keys( KINDS ).forEach( function ( kind ) {
+		registerBlockType( 'komplian/' + kind, {
+			edit: edit( kind ),
+			save: function () {
+				return null;
+			}
+		} );
+	} );
+}( window.wp ) );

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "komplian/calendar",
+	"title": "Komplian calendar",
+	"category": "embed",
+	"icon": "calendar-alt",
+	"description": "One of your Komplian booking calendars, in the page or behind a button.",
+	"keywords": [ "calendar", "booking", "appointment", "komplian" ],
+	"textdomain": "komplian",
+	"attributes": {
+		"slug": { "type": "string", "default": "" },
+		"display": { "type": "string", "enum": [ "inline", "button" ], "default": "inline" },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "komplian-editor"
+}
