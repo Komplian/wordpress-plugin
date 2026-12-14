@@ -43,6 +43,31 @@ class Komplian_Embeds {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'sitewide_chat' ) );
 		add_filter( 'script_loader_tag', array( __CLASS__, 'chat_tag' ), 10, 2 );
+		// Elementor draws its preview's widgets after the page has printed its
+		// scripts, so a shortcode there cannot add the one it needs.
+		add_action( 'elementor/preview/enqueue_scripts', array( __CLASS__, 'builder_preview' ) );
+	}
+
+	/**
+	 * The form and calendar scripts in a page builder's preview: each one draws
+	 * what the builder places, whenever it places it.
+	 */
+	public static function builder_preview() {
+		if ( ! Komplian_Connection::get() ) {
+			return;
+		}
+		foreach ( array_keys( self::KINDS ) as $kind ) {
+			self::enqueue( $kind );
+		}
+	}
+
+	/**
+	 * The script that draws one kind of embed.
+	 *
+	 * @param string $kind form or calendar.
+	 */
+	private static function enqueue( $kind ) {
+		wp_enqueue_script( 'komplian-' . $kind . '-embed', untrailingslashit( KOMPLIAN_APP_URL ) . '/' . self::KINDS[ $kind ]['script'], array(), null, array( 'in_footer' => true, 'strategy' => 'async' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Komplian serves the current script; a version would pin an old one in caches.
 	}
 
 	/**
@@ -166,7 +191,7 @@ class Komplian_Embeds {
 			return '';
 		}
 		$meta = self::KINDS[ $kind ];
-		wp_enqueue_script( 'komplian-' . $kind . '-embed', untrailingslashit( KOMPLIAN_APP_URL ) . '/' . $meta['script'], array(), null, array( 'in_footer' => true, 'strategy' => 'async' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Komplian serves the current script; a version would pin an old one in caches.
+		self::enqueue( $kind );
 
 		if ( 'button' === $display ) {
 			$label = '' !== trim( (string) $label ) ? $label : ( 'form' === $kind ? __( 'Contact us', 'komplian' ) : __( 'Book a time', 'komplian' ) );

@@ -18,7 +18,7 @@ This plugin brings Komplian to your WordPress site with one click.
 
 * **Connect in one click.** Press «Connect with Komplian», sign in to Komplian and choose your workspace. No keys to copy.
 * **AI chat and website button.** Show your Komplian chat, or the website button with the options you chose in Komplian (chat, calendar, form, WhatsApp…), on every page.
-* **Forms and booking calendars.** Add the «Komplian form» and «Komplian calendar» blocks, or the `[komplian_form]` and `[komplian_calendar]` shortcodes, in the page or behind a button that opens them over it.
+* **Forms and booking calendars.** Add the «Komplian form» and «Komplian calendar» blocks, or the `[komplian_form]` and `[komplian_calendar]` shortcodes (Elementor's Shortcode widget, or any other page builder), in the page or behind a button that opens them over it.
 * **Your blog, written with Kai.** The articles you approve in Komplian are published here, now, at their planned time or as drafts, with their cover and alternative text. With Yoast SEO or Rank Math active, each article also gets its SEO title and meta description.
 
 You need a Komplian account. The plugin is free; Komplian has a 14-day free trial and paid plans.
@@ -38,7 +38,7 @@ This plugin connects your site to Komplian, a service run by Komplian. It does n
   * On your public pages, only if you turned on the chat: the browser of each visitor loads `https://api.komplian.com/widget.js`, which talks to Komplian when the visitor opens the chat.
 * **app.komplian.com** (Komplian's app).
   * When you connect, your browser opens it so you can sign in and choose a workspace.
-  * On public pages that contain a Komplian form or calendar block or shortcode, each visitor's browser loads `form-embed.js` or `calendar-embed.js` and the form or calendar page from it.
+  * On public pages that contain a Komplian form or calendar block or shortcode, each visitor's browser loads `form-embed.js` or `calendar-embed.js` and the form or calendar page from it. Elementor's editor loads both while you edit, so you see them in place.
 
 Komplian's [terms of service](https://komplian.com/terms) and [privacy policy](https://komplian.com/privacy).
 
