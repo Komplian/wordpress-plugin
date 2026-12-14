@@ -252,7 +252,7 @@ class Komplian_Admin {
 			<div class="komplian-card">
 				<h2><?php esc_html_e( 'Shop', 'komplian' ); ?></h2>
 				<p><?php esc_html_e( 'Connect WooCommerce in Komplian (Integrations → WooCommerce) and the AI agent answers about your products and orders.', 'komplian' ); ?></p>
-				<p><a href="<?php echo esc_url( $app . '/integrations' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Connect the shop in Komplian', 'komplian' ); ?></a></p>
+				<p><a href="<?php echo esc_url( $app . '/integrations/woocommerce' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Connect the shop in Komplian', 'komplian' ); ?></a></p>
 			</div>
 		<?php endif; ?>
 
