@@ -19,9 +19,10 @@ class Komplian_Api {
 	 * @param string     $path     Path under the API, starting with /api/.
 	 * @param array|null $body     JSON body for POST.
 	 * @param string     $site_key The site key, or '' for the connection's first call.
+	 * @param int        $timeout  Seconds to wait for Komplian.
 	 * @return array{status:int,data:mixed}|WP_Error
 	 */
-	public static function request( $method, $path, $body = null, $site_key = '' ) {
+	public static function request( $method, $path, $body = null, $site_key = '', $timeout = 20 ) {
 		$headers = array(
 			'Accept' => 'application/json',
 		);
@@ -30,7 +31,7 @@ class Komplian_Api {
 		}
 		$args = array(
 			'method'      => $method,
-			'timeout'     => 20,
+			'timeout'     => max( 1, (int) $timeout ),
 			'redirection' => 0,
 			'headers'     => $headers,
 			'user-agent'  => 'Komplian-WordPress/' . KOMPLIAN_VERSION . '; ' . home_url( '/' ),

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T19:33:08+00:00\n"
+"POT-Creation-Date: 2026-12-14T19:45:33+00:00\n"
 "Project-Id-Version: Komplian 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/komplian\n"
 "X-Domain: komplian\n"
@@ -125,128 +125,132 @@ msgid "Editor: can also edit other people's posts"
 msgstr ""
 
 #: includes/class-komplian-admin.php:161
+msgid "On a single site WordPress lets an Editor publish any HTML, scripts included (the unfiltered_html capability). Choose Editor only if Komplian must edit other people's posts."
+msgstr ""
+
+#: includes/class-komplian-admin.php:162
 msgid "Never an administrator. The Komplian user cannot log in: Komplian uses it only through an application password, which you can revoke here or in its profile."
 msgstr ""
 
-#: includes/class-komplian-admin.php:163
+#: includes/class-komplian-admin.php:164
 msgid "Connect with Komplian"
 msgstr ""
 
 #. translators: %s: the Komplian workspace's name.
-#: includes/class-komplian-admin.php:184
+#: includes/class-komplian-admin.php:185
 #, php-format
 msgid "Connected to %s"
 msgstr ""
 
-#: includes/class-komplian-admin.php:187
+#: includes/class-komplian-admin.php:188
 msgid "Open Komplian"
 msgstr ""
 
-#: includes/class-komplian-admin.php:191
+#: includes/class-komplian-admin.php:192
 msgid "Chat and website button"
 msgstr ""
 
-#: includes/class-komplian-admin.php:193
+#: includes/class-komplian-admin.php:194
 msgid "Your workspace has not published its chat or its website button yet. Do it in Komplian, in the AI agent's Widget Studio."
 msgstr ""
 
-#: includes/class-komplian-admin.php:202
+#: includes/class-komplian-admin.php:203
 msgid "Show the chat and the website button on every page"
 msgstr ""
 
-#: includes/class-komplian-admin.php:203
+#: includes/class-komplian-admin.php:204
 msgid "Show the website button on every page"
 msgstr ""
 
-#: includes/class-komplian-admin.php:207
+#: includes/class-komplian-admin.php:208
 msgid "What the button offers (chat, calendar, form, WhatsApp…) is chosen in Komplian, in Widget Studio."
 msgstr ""
 
-#: includes/class-komplian-admin.php:209
+#: includes/class-komplian-admin.php:210
 msgid "Your chat only answers on the domains listed in Widget Studio, and this site is not one of them. Add it there."
 msgstr ""
 
-#: includes/class-komplian-admin.php:211
+#: includes/class-komplian-admin.php:212
 msgid "Save"
 msgstr ""
 
-#: includes/class-komplian-admin.php:217
+#: includes/class-komplian-admin.php:218
 msgid "Forms and calendars"
 msgstr ""
 
-#: includes/class-komplian-admin.php:218
+#: includes/class-komplian-admin.php:219
 msgid "In the block editor, add the «Komplian form» or «Komplian calendar» block. In other editors and page builders, use a shortcode:"
 msgstr ""
 
-#: includes/class-komplian-admin.php:219
+#: includes/class-komplian-admin.php:220
 msgid "No published forms yet."
 msgstr ""
 
-#: includes/class-komplian-admin.php:220
+#: includes/class-komplian-admin.php:221
 msgid "No booking calendars yet."
 msgstr ""
 
-#: includes/class-komplian-admin.php:221
+#: includes/class-komplian-admin.php:222
 msgid "Add display=\"button\" label=\"…\" to show a button that opens it over the page."
 msgstr ""
 
-#: includes/class-komplian-admin.php:225
+#: includes/class-komplian-admin.php:226
 msgid "Blog"
 msgstr ""
 
-#: includes/class-komplian-admin.php:227
+#: includes/class-komplian-admin.php:228
 msgid "The articles you approve in Komplian (Social → Your blog) are published here by the Komplian user."
 msgstr ""
 
-#: includes/class-komplian-admin.php:233
+#: includes/class-komplian-admin.php:234
 msgid "Install Yoast SEO or Rank Math and each article also gets its SEO title and description."
 msgstr ""
 
-#: includes/class-komplian-admin.php:234
+#: includes/class-komplian-admin.php:235
 msgid "Each article also gets its SEO title and description in your SEO plugin."
 msgstr ""
 
-#: includes/class-komplian-admin.php:240
+#: includes/class-komplian-admin.php:241
 msgid "Rank Math is not set up yet, so your pages show no SEO title or description, not even the ones Komplian writes. Finish its setup wizard (connect a Rank Math account or skip that step) and they will show."
 msgstr ""
 
-#: includes/class-komplian-admin.php:242
+#: includes/class-komplian-admin.php:243
 msgid "Open the Rank Math wizard"
 msgstr ""
 
-#: includes/class-komplian-admin.php:253
+#: includes/class-komplian-admin.php:254
 msgid "Shop"
 msgstr ""
 
-#: includes/class-komplian-admin.php:254
+#: includes/class-komplian-admin.php:255
 msgid "Connect WooCommerce in Komplian (Integrations → WooCommerce) and the AI agent answers about your products and orders."
 msgstr ""
 
-#: includes/class-komplian-admin.php:255
+#: includes/class-komplian-admin.php:256
 msgid "Connect the shop in Komplian"
 msgstr ""
 
-#: includes/class-komplian-admin.php:263
+#: includes/class-komplian-admin.php:264
 msgid "Read again from Komplian"
 msgstr ""
 
-#: includes/class-komplian-admin.php:265
+#: includes/class-komplian-admin.php:266
 msgid "Disconnect this site from Komplian? Your posts stay where they are."
 msgstr ""
 
-#: includes/class-komplian-admin.php:268
+#: includes/class-komplian-admin.php:269
 msgid "Disconnect"
 msgstr ""
 
-#: includes/class-komplian-connection.php:154
+#: includes/class-komplian-connection.php:155
 msgid "You cannot connect this site."
 msgstr ""
 
-#: includes/class-komplian-connection.php:371
+#: includes/class-komplian-connection.php:372
 msgid "You cannot do this."
 msgstr ""
 
-#: includes/class-komplian-connection.php:410
+#: includes/class-komplian-connection.php:411
 msgid "You cannot disconnect this site."
 msgstr ""
 

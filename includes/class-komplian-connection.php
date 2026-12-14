@@ -29,6 +29,7 @@ class Komplian_Connection {
 	const PENDING       = 'komplian_pending_';
 	const CRON          = 'komplian_daily';
 	const SNAPSHOT_TTL  = 12 * HOUR_IN_SECONDS;
+	const RETRY_AFTER   = 5 * MINUTE_IN_SECONDS;
 	const PENDING_TTL   = 15 * MINUTE_IN_SECONDS;
 
 	/**
@@ -233,7 +234,9 @@ class Komplian_Connection {
 		if ( $blog ) {
 			$body['blog'] = $blog;
 		}
-		$result = Komplian_Api::request( 'POST', '/api/wordpress/plugin/connect/complete', $body );
+		// Komplian checks the site and the password before it answers: given time, so the plugin never
+		// deletes a password Komplian has just kept (it deletes it when the answer does not arrive).
+		$result = Komplian_Api::request( 'POST', '/api/wordpress/plugin/connect/complete', $body, '', 60 );
 		if ( is_wp_error( $result ) || 200 !== $result['status'] || empty( $result['data']['data']['siteKey'] ) ) {
 			if ( ! is_wp_error( $user_id ) ) {
 				Komplian_Service_User::delete_application_passwords( $user_id );
@@ -301,21 +304,19 @@ class Komplian_Connection {
 		if ( ! $connection ) {
 			return null;
 		}
-		$result = Komplian_Api::request( 'GET', '/api/wordpress/plugin/site', null, $connection['site_key'] );
-		if ( is_wp_error( $result ) ) {
-			// Komplian did not answer: keep showing what we had for an hour more.
-			$previous = get_option( self::SNAPSHOT . '_last' );
-			if ( is_array( $previous ) ) {
-				set_transient( self::SNAPSHOT, $previous, HOUR_IN_SECONDS );
-			}
-			return is_array( $previous ) ? $previous : null;
-		}
-		if ( 401 === $result['status'] ) {
+		// Read while a visitor waits for the page: a short limit.
+		$result = Komplian_Api::request( 'GET', '/api/wordpress/plugin/site', null, $connection['site_key'], 5 );
+		if ( ! is_wp_error( $result ) && 401 === $result['status'] ) {
 			self::forget( true );
 			return null;
 		}
-		if ( 200 !== $result['status'] || ! isset( $result['data']['data'] ) || ! is_array( $result['data']['data'] ) ) {
-			return null;
+		if ( is_wp_error( $result ) || 200 !== $result['status'] || ! isset( $result['data']['data'] ) || ! is_array( $result['data']['data'] ) ) {
+			// Komplian did not answer well: what we had (or nothing) for a few minutes, so the
+			// next visits do not each wait on it again.
+			$previous = get_option( self::SNAPSHOT . '_last' );
+			$previous = is_array( $previous ) ? $previous : array();
+			set_transient( self::SNAPSHOT, $previous, self::RETRY_AFTER );
+			return $previous ? $previous : null;
 		}
 		$snapshot = self::clean_snapshot( $result['data']['data'] );
 		set_transient( self::SNAPSHOT, $snapshot, self::SNAPSHOT_TTL );

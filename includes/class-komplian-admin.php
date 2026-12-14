@@ -158,6 +158,7 @@ class Komplian_Admin {
 					<legend><?php esc_html_e( 'Komplian publishes as a user of its own, called Komplian. Its role:', 'komplian' ); ?></legend>
 					<label><input type="radio" name="komplian_role" value="author" <?php checked( 'author', $settings['role'] ); ?> /> <?php esc_html_e( 'Author: publishes and edits only its own posts (recommended)', 'komplian' ); ?></label><br />
 					<label><input type="radio" name="komplian_role" value="editor" <?php checked( 'editor', $settings['role'] ); ?> /> <?php esc_html_e( 'Editor: can also edit other people\'s posts', 'komplian' ); ?></label>
+					<p class="description"><?php esc_html_e( 'On a single site WordPress lets an Editor publish any HTML, scripts included (the unfiltered_html capability). Choose Editor only if Komplian must edit other people\'s posts.', 'komplian' ); ?></p>
 					<p class="description"><?php esc_html_e( 'Never an administrator. The Komplian user cannot log in: Komplian uses it only through an application password, which you can revoke here or in its profile.', 'komplian' ); ?></p>
 				</fieldset>
 				<?php submit_button( __( 'Connect with Komplian', 'komplian' ), 'primary', 'submit', false ); ?>
