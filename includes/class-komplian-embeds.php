@@ -118,6 +118,17 @@ class Komplian_Embeds {
 			'forms'       => $snapshot ? $snapshot['forms'] : array(),
 			'calendars'   => $snapshot ? $snapshot['calendars'] : array(),
 		);
+		$connection = Komplian_Connection::get();
+		if ( $connection && ! empty( $connection['workspace_slug'] ) ) {
+			// Where the editor previews a chosen form or calendar: the page Komplian serves for it.
+			$base             = untrailingslashit( KOMPLIAN_APP_URL );
+			$workspace        = rawurlencode( $connection['workspace_slug'] );
+			$data['preview']  = array(
+				'form'     => $base . self::KINDS['form']['path'] . $workspace . '/',
+				'calendar' => $base . self::KINDS['calendar']['path'] . $workspace . '/',
+			);
+			$data['language'] = self::page_language();
+		}
 		wp_add_inline_script( 'komplian-editor', 'window.komplianEditor = ' . wp_json_encode( $data ) . ';', 'before' );
 	}
 

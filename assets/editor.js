@@ -109,6 +109,25 @@
 				);
 			} else if ( ! meta.list.length ) {
 				body = el( 'p', null, meta.none );
+			} else if ( chosen && attributes.display !== 'button' && data.preview && data.preview[ kind ] ) {
+				// The page itself, as visitors will see it; clicks go to the block, not into the preview.
+				var src = data.preview[ kind ] + encodeURIComponent( chosen.slug ) + '?embed=inline' + ( data.language ? '&kp_lang=' + data.language : '' );
+				return el(
+					'div',
+					blockProps,
+					el(
+						InspectorControls,
+						null,
+						el( PanelBody, { title: meta.title }, controls( kind, attributes, props.setAttributes ) )
+					),
+					el( 'iframe', {
+						src: src,
+						title: chosen.label,
+						loading: 'lazy',
+						tabIndex: -1,
+						style: { width: '100%', height: kind === 'calendar' ? '640px' : '560px', border: 0, pointerEvents: 'none', display: 'block' }
+					} )
+				);
 			} else if ( chosen ) {
 				body = el(
 					'p',

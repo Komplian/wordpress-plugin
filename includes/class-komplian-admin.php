@@ -19,6 +19,7 @@ class Komplian_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'settings' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'styles' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'invite_to_connect' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( KOMPLIAN_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
@@ -79,6 +80,27 @@ class Komplian_Admin {
 		if ( 'settings_page_komplian' === $hook ) {
 			wp_enqueue_style( 'komplian-admin', KOMPLIAN_URL . 'assets/admin.css', array(), KOMPLIAN_VERSION );
 		}
+	}
+
+	/**
+	 * Just activated and not connected: says what to do next, where people look after activating
+	 * (the dashboard and the plugins screen), until the site is connected.
+	 */
+	public static function invite_to_connect() {
+		if ( ! current_user_can( 'manage_options' ) || Komplian_Connection::get() ) {
+			return;
+		}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins' ), true ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-info"><p><strong>%1$s</strong> %2$s</p><p><a class="button button-primary" href="%3$s">%4$s</a></p></div>',
+			esc_html__( 'Komplian is installed.', 'komplian' ),
+			esc_html__( 'Connect this site to your Komplian workspace to show your chat, forms and calendars, and to publish Kai\'s articles here.', 'komplian' ),
+			esc_url( Komplian_Connection::page_url() ),
+			esc_html__( 'Connect with Komplian', 'komplian' )
+		);
 	}
 
 	/**

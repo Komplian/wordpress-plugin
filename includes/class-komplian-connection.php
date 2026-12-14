@@ -182,6 +182,11 @@ class Komplian_Connection {
 			),
 			untrailingslashit( KOMPLIAN_APP_URL ) . '/connect/wordpress'
 		);
+		// Komplian's sign-in and approval in the language this person uses wp-admin in (es, en).
+		$language = strtolower( substr( get_user_locale(), 0, 2 ) );
+		if ( in_array( $language, array( 'es', 'en' ), true ) ) {
+			$url = add_query_arg( 'kp_lang', $language, $url );
+		}
 		wp_safe_redirect( $url );
 		exit;
 	}
