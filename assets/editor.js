@@ -18,6 +18,9 @@
 	var SelectControl = wp.components.SelectControl;
 	var TextControl = wp.components.TextControl;
 	var ExternalLink = wp.components.ExternalLink;
+	var useRef = wp.element.useRef;
+	var useState = wp.element.useState;
+	var useEffect = wp.element.useEffect;
 
 	var data = window.komplianEditor || { connected: false, settingsUrl: '', forms: [], calendars: [] };
 
@@ -94,6 +97,29 @@
 			var meta = KINDS[ kind ];
 			var attributes = props.attributes;
 			var blockProps = useBlockProps();
+			// The preview as tall as the page inside says it is (the same message the embed scripts read).
+			var frameRef = useRef( null );
+			var heightState = useState( null );
+			var height = heightState[ 0 ];
+			var setHeight = heightState[ 1 ];
+			useEffect( function () {
+				var frame = frameRef.current;
+				if ( ! frame ) {
+					return undefined;
+				}
+				var view = frame.ownerDocument.defaultView;
+				function onMessage( event ) {
+					var message = event.data;
+					if ( event.source !== frame.contentWindow || ! message || message.type !== 'komplian-' + kind + ':height' ) {
+						return;
+					}
+					setHeight( Math.max( 240, Math.min( 2400, Number( message.height ) || 0 ) ) );
+				}
+				view.addEventListener( 'message', onMessage );
+				return function () {
+					view.removeEventListener( 'message', onMessage );
+				};
+			} );
 			var chosen = meta.list.filter( function ( item ) {
 				return item.slug === attributes.slug;
 			} )[ 0 ];
@@ -121,11 +147,12 @@
 						el( PanelBody, { title: meta.title }, controls( kind, attributes, props.setAttributes ) )
 					),
 					el( 'iframe', {
+						ref: frameRef,
 						src: src,
 						title: chosen.label,
 						loading: 'lazy',
 						tabIndex: -1,
-						style: { width: '100%', height: kind === 'calendar' ? '640px' : '560px', border: 0, pointerEvents: 'none', display: 'block' }
+						style: { width: '100%', height: ( height || ( kind === 'calendar' ? 640 : 560 ) ) + 'px', border: 0, pointerEvents: 'none', display: 'block' }
 					} )
 				);
 			} else if ( chosen ) {

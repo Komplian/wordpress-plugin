@@ -4,7 +4,7 @@ Tags: ai chat, booking, forms, ai writing, seo
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Connect your site to Komplian: the AI chat, your forms and booking calendars as 
 
 This plugin brings Komplian to your WordPress site with one click.
 
-* **Connect in one click.** Press «Connect with Komplian», sign in to Komplian and choose your workspace. No keys to copy.
+* **Connect without leaving WordPress.** Press «Connect with Komplian»: Komplian opens in a small window over your dashboard, where you sign in or create your account and choose your workspace. The window closes by itself and your site is connected. No keys to copy.
 * **AI chat and website button.** Show your Komplian chat, or the website button with the options you chose in Komplian (chat, calendar, form, WhatsApp…), on every page.
 * **Forms and booking calendars.** Add the «Komplian form» and «Komplian calendar» blocks, or the `[komplian_form]` and `[komplian_calendar]` shortcodes (Elementor's Shortcode widget, or any other page builder), in the page or behind a button that opens them over it.
 * **Your blog, written with Kai.** The articles you approve in Komplian are published here, now, at their planned time or as drafts, with their cover and alternative text. With Yoast SEO or Rank Math active, each article also gets its SEO title and meta description.
@@ -37,7 +37,7 @@ This plugin connects your site to Komplian, a service run by Komplian. It does n
   * When you disconnect or uninstall: a request to forget this site.
   * On your public pages, only if you turned on the chat: the browser of each visitor loads `https://api.komplian.com/widget.js`, which talks to Komplian when the visitor opens the chat.
 * **app.komplian.com** (Komplian's app).
-  * When you connect, your browser opens it so you can sign in and choose a workspace.
+  * When you connect, your browser opens it in a small window so you can sign in, or create your account, and choose a workspace. The address of that window carries your site's address and name, and, after a `#`, the email address of the WordPress user who pressed the button, so the sign-in is already filled in. A browser never sends what follows a `#` to a server: the email reaches Komplian only if you press Continue.
   * On public pages that contain a Komplian form or calendar block or shortcode, each visitor's browser loads `form-embed.js` or `calendar-embed.js` and the form or calendar page from it. Elementor's editor loads both while you edit, so you see them in place.
 
 Komplian's [terms of service](https://komplian.com/terms) and [privacy policy](https://komplian.com/privacy).
@@ -46,14 +46,14 @@ Komplian's [terms of service](https://komplian.com/terms) and [privacy policy](h
 
 1. Install and activate the plugin.
 2. Go to Settings → Komplian and press «Connect with Komplian».
-3. Sign in to Komplian, choose the workspace and press «Connect».
+3. In the window that opens, sign in to Komplian (or create your account, with a workspace named after your site), choose the workspace and press «Connect». The window closes by itself.
 4. Back in WordPress, turn on the chat if you want it on every page, and add the blocks where you want your forms and calendars.
 
 == Frequently Asked Questions ==
 
 = Do I need a Komplian account? =
 
-Yes. You can start a free trial at komplian.com.
+Yes. If you do not have one, you create it in the connection window, without leaving WordPress: Komplian has a 14-day free trial, with no card.
 
 = Why does Komplian not publish on my blog? =
 
@@ -75,7 +75,26 @@ Nothing: they stay where they are, and so does the «Komplian» user that wrote 
 
 No. Komplian's scripts load asynchronously, only on the pages that use them (or every page if you turned on the chat).
 
+== Screenshots ==
+
+1. Settings → Komplian before connecting: what the plugin does and the role of its own «Komplian» user.
+2. «Connect with Komplian» opens Komplian in a small window over your dashboard: your site, as its plugin describes it, and the workspace to connect it to.
+3. Connected: the chat on every page, your forms and calendars as shortcodes, and the blog Komplian publishes on.
+4. The «Komplian form» block shows the real form in the editor.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+Connect without leaving WordPress: Komplian opens in a small window over your dashboard, and you can create your account there.
+
 == Changelog ==
+
+= 1.1.0 =
+* «Connect with Komplian» opens Komplian in a small window over your dashboard that closes by itself once connected. Somebody without an account creates it there, with their email already filled in and a workspace named after the site.
+* After activating, the dashboard and the plugins screen say what to do next.
+* Komplian's sign-in and approval open in the language you use wp-admin in.
+* The form and calendar blocks show the real form or calendar in the editor, as tall as it is.
+* Komplian shows your site with its Site Icon.
 
 = 1.0.0 =
 * First version: connect with one click, chat and website button, form and calendar blocks and shortcodes, articles published with their SEO title and description in Yoast SEO or Rank Math.

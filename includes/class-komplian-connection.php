@@ -187,6 +187,17 @@ class Komplian_Connection {
 		if ( in_array( $language, array( 'es', 'en' ), true ) ) {
 			$url = add_query_arg( 'kp_lang', $language, $url );
 		}
+		// The site's name, so a new account's first workspace can carry it (public anyway).
+		$name = wp_strip_all_tags( get_bloginfo( 'name' ) );
+		if ( '' !== $name ) {
+			$url = add_query_arg( 'name', rawurlencode( mb_substr( $name, 0, 80 ) ), $url );
+		}
+		// The administrator's email after the #, so Komplian's sign-in is already filled in: a fragment
+		// is never sent to a server, so it stays out of every log on the way.
+		$user = wp_get_current_user();
+		if ( $user && is_email( $user->user_email ) ) {
+			$url .= '#email=' . rawurlencode( $user->user_email );
+		}
 		wp_safe_redirect( $url );
 		exit;
 	}

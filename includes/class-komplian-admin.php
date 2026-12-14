@@ -79,6 +79,8 @@ class Komplian_Admin {
 	public static function styles( $hook ) {
 		if ( 'settings_page_komplian' === $hook ) {
 			wp_enqueue_style( 'komplian-admin', KOMPLIAN_URL . 'assets/admin.css', array(), KOMPLIAN_VERSION );
+			wp_enqueue_script( 'komplian-connect', KOMPLIAN_URL . 'assets/connect.js', array(), KOMPLIAN_VERSION, true );
+			wp_localize_script( 'komplian-connect', 'komplianConnect', array( 'waiting' => __( 'Finish in the Komplian window…', 'komplian' ) ) );
 		}
 	}
 
@@ -167,13 +169,13 @@ class Komplian_Admin {
 		?>
 		<div class="komplian-card">
 			<h2><?php esc_html_e( 'Connect this site to Komplian', 'komplian' ); ?></h2>
-			<p><?php esc_html_e( 'You will sign in to Komplian and choose the workspace. Then:', 'komplian' ); ?></p>
+			<p><?php esc_html_e( 'Komplian opens in a small window over this page: sign in, or create your account, and choose the workspace. Then:', 'komplian' ); ?></p>
 			<ul class="komplian-list">
 				<li><?php esc_html_e( 'Your AI chat and website button can show on every page.', 'komplian' ); ?></li>
 				<li><?php esc_html_e( 'Your forms and booking calendars become blocks and shortcodes.', 'komplian' ); ?></li>
 				<li><?php esc_html_e( 'The articles you approve in Komplian are published here, with their SEO title and description in Yoast SEO or Rank Math.', 'komplian' ); ?></li>
 			</ul>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<form id="komplian-connect-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="komplian_connect" />
 				<?php wp_nonce_field( 'komplian_connect' ); ?>
 				<fieldset class="komplian-role">
@@ -184,6 +186,10 @@ class Komplian_Admin {
 					<p class="description"><?php esc_html_e( 'Never an administrator. The Komplian user cannot log in: Komplian uses it only through an application password, which you can revoke here or in its profile.', 'komplian' ); ?></p>
 				</fieldset>
 				<?php submit_button( __( 'Connect with Komplian', 'komplian' ), 'primary', 'submit', false ); ?>
+				<p id="komplian-connect-waiting" class="description" hidden>
+					<?php esc_html_e( 'Komplian opened in a small window: sign in, or create your account there, and approve. This page updates by itself.', 'komplian' ); ?>
+					<a href="#" id="komplian-connect-reopen"><?php esc_html_e( 'Show the window', 'komplian' ); ?></a>
+				</p>
 			</form>
 		</div>
 		<?php
