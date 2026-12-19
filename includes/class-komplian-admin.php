@@ -57,17 +57,15 @@ class Komplian_Admin {
 	}
 
 	/**
-	 * Keeps the role chosen at connection and takes the chat switch from the form.
+	 * Takes the chat switch from the form.
 	 *
 	 * @param mixed $input Submitted value.
 	 * @return array
 	 */
 	public static function sanitize( $input ) {
-		$current = Komplian_Connection::settings();
-		$input   = is_array( $input ) ? $input : array();
+		$input = is_array( $input ) ? $input : array();
 		return array(
 			'chat_sitewide' => ! empty( $input['chat_sitewide'] ),
-			'role'          => isset( $input['role'] ) && in_array( $input['role'], Komplian_Service_User::ALLOWED_ROLES, true ) ? $input['role'] : $current['role'],
 		);
 	}
 
@@ -178,13 +176,10 @@ class Komplian_Admin {
 			<form id="komplian-connect-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="komplian_connect" />
 				<?php wp_nonce_field( 'komplian_connect' ); ?>
-				<fieldset class="komplian-role">
-					<legend><?php esc_html_e( 'Komplian publishes as a user of its own, called Komplian. Its role:', 'komplian' ); ?></legend>
-					<label><input type="radio" name="komplian_role" value="author" <?php checked( 'author', $settings['role'] ); ?> /> <?php esc_html_e( 'Author: publishes and edits only its own posts (recommended)', 'komplian' ); ?></label><br />
-					<label><input type="radio" name="komplian_role" value="editor" <?php checked( 'editor', $settings['role'] ); ?> /> <?php esc_html_e( 'Editor: can also edit other people\'s posts', 'komplian' ); ?></label>
-					<p class="description"><?php esc_html_e( 'On a single site WordPress lets an Editor publish any HTML, scripts included (the unfiltered_html capability). Choose Editor only if Komplian must edit other people\'s posts.', 'komplian' ); ?></p>
-					<p class="description"><?php esc_html_e( 'Never an administrator. The Komplian user cannot log in: Komplian uses it only through an application password, which you can revoke here or in its profile.', 'komplian' ); ?></p>
-				</fieldset>
+				<div class="komplian-role">
+					<p><?php esc_html_e( 'To publish your articles, the plugin creates a user of its own, called Komplian, with the Author role. Komplian can only write, publish and edit its own posts and upload their images. It cannot change settings, plugins, themes or users, nor publish scripts or other unfiltered HTML.', 'komplian' ); ?></p>
+					<p class="description"><?php esc_html_e( 'The Komplian user cannot log in: Komplian uses it only through an application password, which you can revoke here, with «Disconnect», or in its profile.', 'komplian' ); ?></p>
+				</div>
 				<?php submit_button( __( 'Connect with Komplian', 'komplian' ), 'primary', 'submit', false ); ?>
 				<p id="komplian-connect-waiting" class="description" hidden>
 					<?php esc_html_e( 'Komplian opened in a small window: sign in, or create your account there, and approve. This page updates by itself.', 'komplian' ); ?>
@@ -223,7 +218,6 @@ class Komplian_Admin {
 			<?php else : ?>
 				<form method="post" action="options.php">
 					<?php settings_fields( 'komplian' ); ?>
-					<input type="hidden" name="<?php echo esc_attr( Komplian_Connection::SETTINGS ); ?>[role]" value="<?php echo esc_attr( $settings['role'] ); ?>" />
 					<label><input type="checkbox" name="<?php echo esc_attr( Komplian_Connection::SETTINGS ); ?>[chat_sitewide]" value="1" <?php checked( $settings['chat_sitewide'] ); ?> />
 						<?php
 						echo esc_html(

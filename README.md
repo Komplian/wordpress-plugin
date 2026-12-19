@@ -2,7 +2,7 @@
 
 The official WordPress plugin of [Komplian](https://komplian.com). It connects a WordPress site to a Komplian workspace in one click:
 
-- **Connect without copying keys.** «Connect with Komplian» in Settings → Komplian. You approve it in Komplian and come back. The plugin creates its own user, «Komplian», with the Author or Editor role. It is never an administrator, and nobody can sign in with it.
+- **Connect without copying keys.** «Connect with Komplian» in Settings → Komplian. You approve it in Komplian and come back. The plugin creates its own user, «Komplian», with the Author role and a closed list of capabilities (its own posts and their images; never `unfiltered_html` or anything that administers the site), and nobody can sign in with it.
 - **Chat and website button** on every page, from a single switch.
 - **Forms and booking calendars** as blocks («Komplian form», «Komplian calendar») or shortcodes: `[komplian_form slug="contact"]`, `[komplian_calendar slug="first-visit" display="button" label="Book"]`. Komplian's own scripts draw them; the plugin draws no popup of its own.
 - **Your blog.** The articles you approve in Komplian are published by the «Komplian» user. With Yoast SEO or Rank Math, each article also gets its SEO title and description.

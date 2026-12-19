@@ -2,8 +2,9 @@
 /**
  * Uninstalling: what «Disconnect» does, and the plugin's options go.
  *
- * The «Komplian» user stays: the posts it wrote are the site's. Without its
- * application password it cannot be used (it never could log in).
+ * The «Komplian» user stays: the posts it wrote are the site's. It loses its
+ * role and its application password, so it can do nothing at all (it never
+ * could log in). Installing the plugin again gives it the Author role back.
  *
  * @package Komplian
  */
@@ -35,8 +36,12 @@ if ( $komplian_user && class_exists( 'WP_Application_Passwords' ) ) {
 		}
 	}
 }
+$komplian_user_data = $komplian_user ? get_userdata( $komplian_user ) : false;
+if ( $komplian_user_data ) {
+	$komplian_user_data->set_role( '' );
+}
 
-foreach ( array( 'komplian_connection', 'komplian_settings', 'komplian_snapshot_last', 'komplian_service_user_id', 'komplian_disconnected_remotely' ) as $komplian_option ) {
+foreach ( array( 'komplian_connection', 'komplian_settings', 'komplian_snapshot_last', 'komplian_service_user_id', 'komplian_disconnected_remotely', 'komplian_version' ) as $komplian_option ) {
 	delete_option( $komplian_option );
 }
 delete_transient( 'komplian_snapshot' );

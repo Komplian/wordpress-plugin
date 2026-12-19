@@ -4,7 +4,7 @@ Tags: ai chat, booking, forms, ai writing, seo
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Connect your site to Komplian: the AI chat, your forms and booking calendars as 
 
 == Description ==
 
-[Komplian](https://komplian.com) is the AI-native business operating system for small and medium businesses: one record per customer, shared by the inbox, contacts, calendar, forms, flows and the AI agent that answers on your channels.
+[Komplian](https://komplian.com) is the Autonomous Sales OS: one record per customer, shared by the inbox, contacts, calendar, forms, flows and the AI agent that answers on your channels.
 
 This plugin brings Komplian to your WordPress site with one click.
 
@@ -25,7 +25,9 @@ You need a Komplian account. The plugin is free; Komplian has a 14-day free tria
 
 = How Komplian publishes on your blog =
 
-The plugin creates a user called «Komplian» with the Author role (or Editor, if you choose so). It is never an administrator. It cannot log in with a password: Komplian uses it only through an application password the plugin makes for it, and Komplian only creates its own posts and edits those posts again. You can revoke the application password at any time in the user's profile, or press «Disconnect» in Settings → Komplian.
+The plugin creates a user called «Komplian» with the Author role. Whatever role it is given later, the plugin lets it do only this: write, publish and edit its own posts, and upload their images. It cannot change settings, install or change plugins or themes, manage users, or publish scripts or other unfiltered HTML. Komplian cannot administer your site.
+
+The «Komplian» user cannot log in with a password: Komplian uses it only through an application password the plugin makes for it when you connect. You can revoke it at any time in the user's profile, or press «Disconnect» in Settings → Komplian. Uninstalling the plugin also takes away the user's role, so it can do nothing at all.
 
 == External services ==
 
@@ -77,17 +79,26 @@ No. Komplian's scripts load asynchronously, only on the pages that use them (or 
 
 == Screenshots ==
 
-1. Settings → Komplian before connecting: what the plugin does and the role of its own «Komplian» user.
+1. Settings → Komplian before connecting: what the plugin does and what its own «Komplian» user may do.
 2. «Connect with Komplian» opens Komplian in a small window over your dashboard: your site, as its plugin describes it, and the workspace to connect it to.
 3. Connected: the chat on every page, your forms and calendars as shortcodes, and the blog Komplian publishes on.
 4. The «Komplian form» block shows the real form in the editor.
 
 == Upgrade Notice ==
 
+= 1.2.0 =
+The «Komplian» user is always an Author and can only publish its own posts and upload their images.
+
 = 1.1.0 =
 Connect without leaving WordPress: Komplian opens in a small window over your dashboard, and you can create your account there.
 
 == Changelog ==
+
+= 1.2.0 =
+* The «Komplian» user is always an Author: the Editor option is gone, and a user an earlier version made Editor becomes an Author.
+* Whatever role it is given, it holds only the capabilities it needs to publish its own posts and their images: never unfiltered HTML, and nothing that administers the site.
+* Uninstalling takes away its role.
+* Translations come from translate.wordpress.org and are no longer bundled.
 
 = 1.1.0 =
 * «Connect with Komplian» opens Komplian in a small window over your dashboard that closes by itself once connected. Somebody without an account creates it there, with their email already filled in and a workspace named after the site.

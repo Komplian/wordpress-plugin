@@ -59,14 +59,13 @@ class Komplian_Connection {
 	/**
 	 * The plugin's settings, with defaults.
 	 *
-	 * @return array{chat_sitewide:bool,role:string}
+	 * @return array{chat_sitewide:bool}
 	 */
 	public static function settings() {
 		$settings = get_option( self::SETTINGS );
 		$settings = is_array( $settings ) ? $settings : array();
 		return array(
 			'chat_sitewide' => ! empty( $settings['chat_sitewide'] ),
-			'role'          => isset( $settings['role'] ) && in_array( $settings['role'], Komplian_Service_User::ALLOWED_ROLES, true ) ? $settings['role'] : 'author',
 		);
 	}
 
@@ -156,12 +155,6 @@ class Komplian_Connection {
 		}
 		check_admin_referer( 'komplian_connect' );
 
-		$role = isset( $_POST['komplian_role'] ) ? sanitize_key( wp_unslash( $_POST['komplian_role'] ) ) : 'author';
-		$role = in_array( $role, Komplian_Service_User::ALLOWED_ROLES, true ) ? $role : 'author';
-		$settings         = self::settings();
-		$settings['role'] = $role;
-		update_option( self::SETTINGS, $settings );
-
 		$verifier = self::b64url( random_bytes( 48 ) );
 		$state    = self::b64url( random_bytes( 24 ) );
 		set_transient(
@@ -226,9 +219,8 @@ class Komplian_Connection {
 			self::back( 'expired' );
 		}
 
-		$settings = self::settings();
-		$blog     = null;
-		$user_id  = Komplian_Service_User::ensure( $settings['role'] );
+		$blog    = null;
+		$user_id = Komplian_Service_User::ensure();
 		if ( ! is_wp_error( $user_id ) ) {
 			$made = Komplian_Service_User::new_application_password( $user_id );
 			if ( ! is_wp_error( $made ) ) {

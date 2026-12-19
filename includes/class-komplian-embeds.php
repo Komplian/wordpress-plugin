@@ -84,7 +84,7 @@ class Komplian_Embeds {
 			KOMPLIAN_VERSION,
 			true
 		);
-		wp_set_script_translations( 'komplian-editor', 'komplian', KOMPLIAN_DIR . 'languages' );
+		wp_set_script_translations( 'komplian-editor', 'komplian' );
 
 		foreach ( array_keys( self::KINDS ) as $kind ) {
 			register_block_type(
