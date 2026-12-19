@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Komplian
+ * Plugin Name:       Komplian Sales OS Connector
  * Plugin URI:        https://komplian.com/integrations
  * Description:       Connect your WordPress to Komplian: the AI chat and website button, your forms and booking calendars as blocks, and the articles Kai writes published on your blog with their SEO title.
  * Version:           1.2.0
@@ -10,7 +10,7 @@
  * Author URI:        https://komplian.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       komplian
+ * Text Domain:       komplian-sales-os-connector
  *
  * @package Komplian
  */

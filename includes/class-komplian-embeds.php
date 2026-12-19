@@ -84,7 +84,7 @@ class Komplian_Embeds {
 			KOMPLIAN_VERSION,
 			true
 		);
-		wp_set_script_translations( 'komplian-editor', 'komplian' );
+		wp_set_script_translations( 'komplian-editor', 'komplian-sales-os-connector' );
 
 		foreach ( array_keys( self::KINDS ) as $kind ) {
 			register_block_type(
@@ -210,7 +210,7 @@ class Komplian_Embeds {
 		}
 
 		if ( 'button' === $display ) {
-			$label = '' !== trim( (string) $label ) ? $label : ( 'form' === $kind ? __( 'Contact us', 'komplian' ) : __( 'Book a time', 'komplian' ) );
+			$label = '' !== trim( (string) $label ) ? $label : ( 'form' === $kind ? __( 'Contact us', 'komplian-sales-os-connector' ) : __( 'Book a time', 'komplian-sales-os-connector' ) );
 			return sprintf(
 				'<div class="wp-block-button komplian-embed komplian-embed--button"><button type="button" class="wp-block-button__link wp-element-button" %1$s-popup="%2$s">%3$s</button></div>',
 				esc_attr( $meta['attr'] ),

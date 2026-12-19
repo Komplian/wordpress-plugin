@@ -37,7 +37,7 @@ class Komplian_Languages {
 				'get_callback'    => array( __CLASS__, 'read' ),
 				'update_callback' => array( __CLASS__, 'write' ),
 				'schema'          => array(
-					'description' => __( 'The article\'s language, filed in Polylang or WPML when the site has it.', 'komplian' ),
+					'description' => __( 'The article\'s language, filed in Polylang or WPML when the site has it.', 'komplian-sales-os-connector' ),
 					'type'        => array( 'string', 'null' ),
 					'pattern'     => '^[a-z]{2}$',
 					'context'     => array( 'edit' ),
@@ -78,7 +78,7 @@ class Komplian_Languages {
 	 */
 	public static function write( $value, $post ) {
 		if ( ! $post instanceof WP_Post || ! current_user_can( 'edit_post', $post->ID ) ) {
-			return new WP_Error( 'rest_cannot_edit', __( 'You cannot edit this post.', 'komplian' ), array( 'status' => rest_authorization_required_code() ) );
+			return new WP_Error( 'rest_cannot_edit', __( 'You cannot edit this post.', 'komplian-sales-os-connector' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 		$language = is_string( $value ) ? strtolower( $value ) : '';
 		if ( ! preg_match( '/^[a-z]{2}$/', $language ) ) {

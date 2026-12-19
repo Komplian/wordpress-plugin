@@ -151,7 +151,7 @@ class Komplian_Connection {
 	 */
 	public static function start() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You cannot connect this site.', 'komplian' ), 403 );
+			wp_die( esc_html__( 'You cannot connect this site.', 'komplian-sales-os-connector' ), 403 );
 		}
 		check_admin_referer( 'komplian_connect' );
 
@@ -377,7 +377,7 @@ class Komplian_Connection {
 	 */
 	public static function refresh_action() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You cannot do this.', 'komplian' ), 403 );
+			wp_die( esc_html__( 'You cannot do this.', 'komplian-sales-os-connector' ), 403 );
 		}
 		check_admin_referer( 'komplian_refresh' );
 		self::refresh();
@@ -416,7 +416,7 @@ class Komplian_Connection {
 	 */
 	public static function disconnect_action() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You cannot disconnect this site.', 'komplian' ), 403 );
+			wp_die( esc_html__( 'You cannot disconnect this site.', 'komplian-sales-os-connector' ), 403 );
 		}
 		check_admin_referer( 'komplian_disconnect' );
 		self::disconnect();

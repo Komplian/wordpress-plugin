@@ -1,4 +1,4 @@
-=== Komplian ===
+=== Komplian Sales OS Connector ===
 Contributors: komplian
 Tags: ai chat, booking, forms, ai writing, seo
 Requires at least: 6.5
@@ -95,6 +95,7 @@ Connect without leaving WordPress: Komplian opens in a small window over your da
 == Changelog ==
 
 = 1.2.0 =
+* The plugin is now called Komplian Sales OS Connector.
 * The «Komplian» user is always an Author: the Editor option is gone, and a user an earlier version made Editor becomes an Author.
 * Whatever role it is given, it holds only the capabilities it needs to publish its own posts and their images: never unfiltered HTML, and nothing that administers the site.
 * Uninstalling takes away its role.

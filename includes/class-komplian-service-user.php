@@ -141,7 +141,7 @@ class Komplian_Service_User {
 				'nickname'     => 'Komplian',
 				'first_name'   => 'Komplian',
 				'role'         => self::ROLE,
-				'description'  => __( 'Publishes the articles you approve in Komplian. It cannot log in: Komplian uses it only through its application password.', 'komplian' ),
+				'description'  => __( 'Publishes the articles you approve in Komplian. It cannot log in: Komplian uses it only through its application password.', 'komplian-sales-os-connector' ),
 			)
 		);
 		if ( is_wp_error( $id ) ) {
@@ -172,10 +172,10 @@ class Komplian_Service_User {
 	 */
 	public static function new_application_password( $user_id ) {
 		if ( ! class_exists( 'WP_Application_Passwords' ) ) {
-			return new WP_Error( 'komplian_no_app_passwords', __( 'This WordPress has no application passwords.', 'komplian' ) );
+			return new WP_Error( 'komplian_no_app_passwords', __( 'This WordPress has no application passwords.', 'komplian-sales-os-connector' ) );
 		}
 		if ( ! wp_is_application_passwords_available_for_user( $user_id ) ) {
-			return new WP_Error( 'komplian_app_passwords_off', __( 'Application passwords are turned off on this site (a security plugin or your host turned them off, or the site is not on https).', 'komplian' ) );
+			return new WP_Error( 'komplian_app_passwords_off', __( 'Application passwords are turned off on this site (a security plugin or your host turned them off, or the site is not on https).', 'komplian-sales-os-connector' ) );
 		}
 		self::delete_application_passwords( $user_id );
 		$made = WP_Application_Passwords::create_new_application_password(
@@ -220,7 +220,7 @@ class Komplian_Service_User {
 	 */
 	public static function refuse_password_login( $user ) {
 		if ( $user instanceof WP_User && self::is_service_user( $user->ID ) ) {
-			return new WP_Error( 'komplian_service_user', __( 'This user is used by Komplian and cannot log in.', 'komplian' ) );
+			return new WP_Error( 'komplian_service_user', __( 'This user is used by Komplian and cannot log in.', 'komplian-sales-os-connector' ) );
 		}
 		return $user;
 	}
