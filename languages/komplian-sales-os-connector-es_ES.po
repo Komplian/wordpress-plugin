@@ -1,0 +1,524 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Komplian Sales OS Connector 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/komplian-sales-os-connector\n"
+"POT-Creation-Date: 2026-12-19T17:03:00+00:00\n"
+"PO-Revision-Date: 2026-12-14T21:45:41+00:00\n"
+"Last-Translator: Komplian\n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: komplian-sales-os-connector\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: komplian.php:3
+msgid "Komplian Sales OS Connector"
+msgstr "Komplian Sales OS Connector"
+
+#. Plugin URI of the plugin
+#: komplian.php:4
+msgid "https://komplian.com/integrations"
+msgstr "https://komplian.es/integrations"
+
+#. Description of the plugin
+#: komplian.php:5
+msgid ""
+"Connect your WordPress to Komplian: the AI chat and website button, your "
+"forms and booking calendars as blocks, and the articles Kai writes published "
+"on your blog with their SEO title."
+msgstr ""
+"Conecta tu WordPress con Komplian: el chat de IA y el botón de la web, tus "
+"formularios y calendarios de citas como bloques, y los artículos que escribe "
+"Kai publicados en tu blog con su título SEO."
+
+#. Author of the plugin
+#: komplian.php:9
+msgid "Komplian"
+msgstr "Komplian"
+
+#. Author URI of the plugin
+#: komplian.php:10
+msgid "https://komplian.com"
+msgstr "https://komplian.es"
+
+#: includes/class-komplian-admin.php:40
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/class-komplian-admin.php:81
+msgid "Finish in the Komplian window…"
+msgstr "Termina en la ventana de Komplian…"
+
+#: includes/class-komplian-admin.php:99
+msgid "Komplian is installed."
+msgstr "Komplian está instalado."
+
+#: includes/class-komplian-admin.php:100
+msgid ""
+"Connect this site to your Komplian workspace to show your chat, forms and "
+"calendars, and to publish Kai's articles here."
+msgstr ""
+"Conecta esta web con tu espacio de Komplian para mostrar tu chat, tus "
+"formularios y tus calendarios, y para publicar aquí los artículos de Kai."
+
+#: includes/class-komplian-admin.php:102 includes/class-komplian-admin.php:183
+msgid "Connect with Komplian"
+msgstr "Conectar con Komplian"
+
+#: includes/class-komplian-admin.php:113
+msgid "Your site is connected to Komplian."
+msgstr "Tu web está conectada a Komplian."
+
+#: includes/class-komplian-admin.php:114
+msgid ""
+"Your site is disconnected from Komplian. Your posts stay where they are."
+msgstr ""
+"Tu web se ha desconectado de Komplian. Tus entradas siguen donde estaban."
+
+#: includes/class-komplian-admin.php:115
+msgid "Read again from Komplian."
+msgstr "Leído de nuevo desde Komplian."
+
+#: includes/class-komplian-admin.php:116
+msgid ""
+"That connection expired or was started by somebody else. Start it again."
+msgstr "Esa conexión caducó o la empezó otra persona. Empiézala otra vez."
+
+#: includes/class-komplian-admin.php:117
+msgid "Komplian could not finish the connection. Try again in a moment."
+msgstr ""
+"Komplian no pudo terminar la conexión. Vuelve a intentarlo en un momento."
+
+#: includes/class-komplian-admin.php:118
+msgid "This site was disconnected from Komplian."
+msgstr "Esta web se desconectó de Komplian."
+
+#: includes/class-komplian-admin.php:133
+msgid ""
+"Application passwords are off on this site (a security plugin or your host "
+"turned them off, or the site is not on https), so Komplian cannot publish "
+"here. Everything else works."
+msgstr ""
+"Las contraseñas de aplicación están desactivadas en esta web (las apagó un "
+"plugin de seguridad o tu alojamiento, o la web no va por https), así que "
+"Komplian no puede publicar aquí. Todo lo demás funciona."
+
+#: includes/class-komplian-admin.php:134
+msgid ""
+"The Komplian user had become an administrator, so Komplian refused it. "
+"Connect again: it will be an Author."
+msgstr ""
+"El usuario Komplian se había convertido en administrador, así que Komplian "
+"lo rechazó. Conecta de nuevo: será Autor."
+
+#: includes/class-komplian-admin.php:135
+msgid "The Komplian user cannot publish posts or upload images here."
+msgstr "El usuario Komplian no puede publicar entradas ni subir imágenes aquí."
+
+#: includes/class-komplian-admin.php:136
+msgid ""
+"Your workspace already publishes on another blog. Disconnect that one in "
+"Komplian (Social → Your blog) and connect again."
+msgstr ""
+"Tu espacio de trabajo ya publica en otro blog. Desconéctalo en Komplian "
+"(Social → Tu blog) y conecta de nuevo."
+
+#: includes/class-komplian-admin.php:137
+msgid ""
+"Komplian could not sign in to this site with the Komplian user. Your host "
+"may block the Authorization header."
+msgstr ""
+"Komplian no pudo entrar en esta web con el usuario Komplian. Puede que tu "
+"alojamiento bloquee la cabecera Authorization."
+
+#: includes/class-komplian-admin.php:138
+msgid "Komplian could not reach this site from the internet."
+msgstr "Komplian no pudo llegar a esta web desde internet."
+
+#: includes/class-komplian-admin.php:140
+msgid "Komplian does not publish on this blog."
+msgstr "Komplian no publica en este blog."
+
+#: includes/class-komplian-admin.php:169
+msgid "Connect this site to Komplian"
+msgstr "Conecta esta web con Komplian"
+
+#: includes/class-komplian-admin.php:170
+msgid ""
+"Komplian opens in a small window over this page: sign in, or create your "
+"account, and choose the workspace. Then:"
+msgstr ""
+"Komplian se abre en una ventana pequeña sobre esta página: inicia sesión, o "
+"crea tu cuenta, y elige el espacio. Después:"
+
+#: includes/class-komplian-admin.php:172
+msgid "Your AI chat and website button can show on every page."
+msgstr ""
+"Tu chat de IA y el botón de la web pueden aparecer en todas las páginas."
+
+#: includes/class-komplian-admin.php:173
+msgid "Your forms and booking calendars become blocks and shortcodes."
+msgstr ""
+"Tus formularios y calendarios de citas se convierten en bloques y shortcodes."
+
+#: includes/class-komplian-admin.php:174
+msgid ""
+"The articles you approve in Komplian are published here, with their SEO "
+"title and description in Yoast SEO or Rank Math."
+msgstr ""
+"Los artículos que apruebes en Komplian se publican aquí, con su título y "
+"descripción SEO en Yoast SEO o Rank Math."
+
+#: includes/class-komplian-admin.php:180
+msgid ""
+"To publish your articles, the plugin creates a user of its own, called "
+"Komplian, with the Author role. Komplian can only write, publish and edit "
+"its own posts and upload their images. It cannot change settings, plugins, "
+"themes or users, nor publish scripts or other unfiltered HTML."
+msgstr ""
+"Para publicar tus artículos, el plugin crea un usuario propio, llamado "
+"Komplian, con el rol de Autor. Komplian solo puede escribir, publicar y "
+"editar sus propias entradas y subir sus imágenes. No puede cambiar ajustes, "
+"plugins, temas ni usuarios, ni publicar scripts u otro HTML sin filtrar."
+
+#: includes/class-komplian-admin.php:181
+msgid ""
+"The Komplian user cannot log in: Komplian uses it only through an "
+"application password, which you can revoke here, with «Disconnect», or in "
+"its profile."
+msgstr ""
+"El usuario Komplian no puede iniciar sesión: Komplian lo usa solo con una "
+"contraseña de aplicación, que puedes revocar aquí, con «Desconectar», o en "
+"su perfil."
+
+#: includes/class-komplian-admin.php:185
+msgid ""
+"Komplian opened in a small window: sign in, or create your account there, "
+"and approve. This page updates by itself."
+msgstr ""
+"Komplian se ha abierto en una ventana pequeña: inicia sesión, o crea ahí tu "
+"cuenta, y aprueba. Esta página se actualiza sola."
+
+#: includes/class-komplian-admin.php:186
+msgid "Show the window"
+msgstr "Mostrar la ventana"
+
+#. translators: %s: the Komplian workspace's name.
+#: includes/class-komplian-admin.php:208
+#, php-format
+msgid "Connected to %s"
+msgstr "Conectada a %s"
+
+#: includes/class-komplian-admin.php:211
+msgid "Open Komplian"
+msgstr "Abrir Komplian"
+
+#: includes/class-komplian-admin.php:215
+msgid "Chat and website button"
+msgstr "Chat y botón de la web"
+
+#: includes/class-komplian-admin.php:217
+msgid ""
+"Your workspace has not published its chat or its website button yet. Do it "
+"in Komplian, in the AI agent's Widget Studio."
+msgstr ""
+"Tu espacio de trabajo aún no ha publicado su chat ni su botón de la web. "
+"Hazlo en Komplian, en el Widget Studio del agente de IA."
+
+#: includes/class-komplian-admin.php:225
+msgid "Show the chat and the website button on every page"
+msgstr "Mostrar el chat y el botón de la web en todas las páginas"
+
+#: includes/class-komplian-admin.php:226
+msgid "Show the website button on every page"
+msgstr "Mostrar el botón de la web en todas las páginas"
+
+#: includes/class-komplian-admin.php:230
+msgid ""
+"What the button offers (chat, calendar, form, WhatsApp…) is chosen in "
+"Komplian, in Widget Studio."
+msgstr ""
+"Lo que ofrece el botón (chat, calendario, formulario, WhatsApp…) se elige en "
+"Komplian, en el Widget Studio."
+
+#: includes/class-komplian-admin.php:232
+msgid ""
+"Your chat only answers on the domains listed in Widget Studio, and this site "
+"is not one of them. Add it there."
+msgstr ""
+"Tu chat solo responde en los dominios de la lista del Widget Studio, y esta "
+"web no está entre ellos. Añádela allí."
+
+#: includes/class-komplian-admin.php:234
+msgid "Save"
+msgstr "Guardar"
+
+#: includes/class-komplian-admin.php:240
+msgid "Forms and calendars"
+msgstr "Formularios y calendarios"
+
+#: includes/class-komplian-admin.php:241
+msgid ""
+"In the block editor, add the «Komplian form» or «Komplian calendar» block. "
+"In other editors and page builders, use a shortcode:"
+msgstr ""
+"En el editor de bloques, añade el bloque «Formulario de Komplian» o "
+"«Calendario de Komplian». En otros editores y maquetadores, usa un shortcode:"
+
+#: includes/class-komplian-admin.php:242
+msgid "No published forms yet."
+msgstr "Aún no hay formularios publicados."
+
+#: includes/class-komplian-admin.php:243
+msgid "No booking calendars yet."
+msgstr "Aún no hay calendarios de citas."
+
+#: includes/class-komplian-admin.php:244
+msgid ""
+"Add display=\"button\" label=\"…\" to show a button that opens it over the "
+"page."
+msgstr ""
+"Añade display=\"button\" label=\"…\" para mostrar un botón que lo abre sobre "
+"la página."
+
+#: includes/class-komplian-admin.php:248
+msgid "Blog"
+msgstr "Blog"
+
+#: includes/class-komplian-admin.php:250
+msgid ""
+"The articles you approve in Komplian (Social → Your blog) are published here "
+"by the Komplian user."
+msgstr ""
+"Los artículos que apruebes en Komplian (Social → Tu blog) los publica aquí "
+"el usuario Komplian."
+
+#: includes/class-komplian-admin.php:256
+msgid ""
+"Install Yoast SEO or Rank Math and each article also gets its SEO title and "
+"description."
+msgstr ""
+"Instala Yoast SEO o Rank Math y cada artículo tendrá también su título y "
+"descripción SEO."
+
+#: includes/class-komplian-admin.php:257
+msgid ""
+"Each article also gets its SEO title and description in your SEO plugin."
+msgstr ""
+"Cada artículo tiene también su título y descripción SEO en tu plugin de SEO."
+
+#: includes/class-komplian-admin.php:263
+msgid ""
+"Rank Math is not set up yet, so your pages show no SEO title or description, "
+"not even the ones Komplian writes. Finish its setup wizard (connect a Rank "
+"Math account or skip that step) and they will show."
+msgstr ""
+"Rank Math aún no está configurado, así que tus páginas no muestran ningún "
+"título ni descripción para Google, tampoco los que escribe Komplian. Termina "
+"su asistente (conecta una cuenta de Rank Math o salta ese paso) y aparecerán."
+
+#: includes/class-komplian-admin.php:265
+msgid "Open the Rank Math wizard"
+msgstr "Abrir el asistente de Rank Math"
+
+#: includes/class-komplian-admin.php:276
+msgid "Shop"
+msgstr "Tienda"
+
+#: includes/class-komplian-admin.php:277
+msgid ""
+"Connect WooCommerce in Komplian (Integrations → WooCommerce) and the AI "
+"agent answers about your products and orders."
+msgstr ""
+"Conecta WooCommerce en Komplian (Integraciones → WooCommerce) y el agente de "
+"IA responde sobre tus productos y pedidos."
+
+#: includes/class-komplian-admin.php:278
+msgid "Connect the shop in Komplian"
+msgstr "Conectar la tienda en Komplian"
+
+#: includes/class-komplian-admin.php:286
+msgid "Read again from Komplian"
+msgstr "Leer de nuevo desde Komplian"
+
+#: includes/class-komplian-admin.php:288
+msgid "Disconnect this site from Komplian? Your posts stay where they are."
+msgstr "¿Desconectar esta web de Komplian? Tus entradas siguen donde están."
+
+#: includes/class-komplian-admin.php:291
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#: includes/class-komplian-connection.php:154
+msgid "You cannot connect this site."
+msgstr "No puedes conectar esta web."
+
+#: includes/class-komplian-connection.php:380
+msgid "You cannot do this."
+msgstr "No puedes hacer esto."
+
+#: includes/class-komplian-connection.php:419
+msgid "You cannot disconnect this site."
+msgstr "No puedes desconectar esta web."
+
+#: includes/class-komplian-embeds.php:213 assets/editor.js:33
+msgid "Contact us"
+msgstr "Contactar"
+
+#: includes/class-komplian-embeds.php:213 assets/editor.js:41
+msgid "Book a time"
+msgstr "Pedir cita"
+
+#: includes/class-komplian-languages.php:40
+msgid "The article's language, filed in Polylang or WPML when the site has it."
+msgstr ""
+"El idioma del artículo, que se asigna en Polylang o WPML si el sitio lo "
+"tiene."
+
+#: includes/class-komplian-languages.php:81 includes/class-komplian-seo.php:86
+msgid "You cannot edit this post."
+msgstr "No puedes editar esta entrada."
+
+#: includes/class-komplian-seo.php:40
+msgid "SEO title and description, written into Yoast SEO or Rank Math."
+msgstr "Título y descripción SEO, escritos en Yoast SEO o Rank Math."
+
+#: includes/class-komplian-service-user.php:144
+msgid ""
+"Publishes the articles you approve in Komplian. It cannot log in: Komplian "
+"uses it only through its application password."
+msgstr ""
+"Publica los artículos que apruebas en Komplian. No puede iniciar sesión: "
+"Komplian lo usa solo con su contraseña de aplicación."
+
+#: includes/class-komplian-service-user.php:175
+msgid "This WordPress has no application passwords."
+msgstr "Este WordPress no tiene contraseñas de aplicación."
+
+#: includes/class-komplian-service-user.php:178
+msgid ""
+"Application passwords are turned off on this site (a security plugin or your "
+"host turned them off, or the site is not on https)."
+msgstr ""
+"Las contraseñas de aplicación están desactivadas en esta web (las apagó un "
+"plugin de seguridad o tu alojamiento, o la web no va por https)."
+
+#: includes/class-komplian-service-user.php:223
+msgid "This user is used by Komplian and cannot log in."
+msgstr "Este usuario lo usa Komplian y no puede iniciar sesión."
+
+#: assets/editor.js:30
+msgid "Komplian form"
+msgstr "Formulario de Komplian"
+
+#: assets/editor.js:31
+msgid "Form"
+msgstr "Formulario"
+
+#: assets/editor.js:32
+msgid ""
+"Your workspace has no published forms yet. Publish one in Komplian, then "
+"come back."
+msgstr ""
+"Tu espacio de trabajo aún no tiene formularios publicados. Publica uno en "
+"Komplian y vuelve."
+
+#: assets/editor.js:38
+msgid "Komplian calendar"
+msgstr "Calendario de Komplian"
+
+#: assets/editor.js:39
+msgid "Calendar"
+msgstr "Calendario"
+
+#: assets/editor.js:40
+msgid ""
+"Your workspace has no booking calendars yet. Create one in Komplian, then "
+"come back."
+msgstr ""
+"Tu espacio de trabajo aún no tiene calendarios de citas. Crea uno en "
+"Komplian y vuelve."
+
+#: assets/editor.js:48
+msgid "Choose…"
+msgstr "Elige…"
+
+#: assets/editor.js:66
+msgid "How it shows"
+msgstr "Cómo se muestra"
+
+#: assets/editor.js:69
+msgid "In the page"
+msgstr "En la página"
+
+#: assets/editor.js:70
+msgid "A button that opens it over the page"
+msgstr "Un botón que lo abre sobre la página"
+
+#: assets/editor.js:82
+msgid "Button text"
+msgstr "Texto del botón"
+
+#: assets/editor.js:132
+msgid "Connect this site to Komplian first (Settings → Komplian)."
+msgstr "Conecta antes esta web con Komplian (Ajustes → Komplian)."
+
+#: assets/editor.js:134
+msgid "Open the settings"
+msgstr "Abrir los ajustes"
+
+#: blocks/calendar/block.json
+msgctxt "block title"
+msgid "Komplian calendar"
+msgstr "Calendario de Komplian"
+
+#: blocks/calendar/block.json
+msgctxt "block description"
+msgid "One of your Komplian booking calendars, in the page or behind a button."
+msgstr ""
+"Uno de tus calendarios de citas de Komplian, en la página o detrás de un "
+"botón."
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr "calendario"
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "booking"
+msgstr "cita"
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "appointment"
+msgstr "cita previa"
+
+#: blocks/calendar/block.json blocks/form/block.json
+msgctxt "block keyword"
+msgid "komplian"
+msgstr "komplian"
+
+#: blocks/form/block.json
+msgctxt "block title"
+msgid "Komplian form"
+msgstr "Formulario de Komplian"
+
+#: blocks/form/block.json
+msgctxt "block description"
+msgid "One of your Komplian forms, in the page or behind a button."
+msgstr "Uno de tus formularios de Komplian, en la página o detrás de un botón."
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr "formulario"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr "contacto"

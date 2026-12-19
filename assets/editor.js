@@ -27,25 +27,25 @@
 	var KINDS = {
 		form: {
 			list: data.forms || [],
-			title: __( 'Komplian form', 'komplian' ),
-			pick: __( 'Form', 'komplian' ),
-			none: __( 'Your workspace has no published forms yet. Publish one in Komplian, then come back.', 'komplian' ),
-			button: __( 'Contact us', 'komplian' ),
+			title: __( 'Komplian form', 'komplian-sales-os-connector' ),
+			pick: __( 'Form', 'komplian-sales-os-connector' ),
+			none: __( 'Your workspace has no published forms yet. Publish one in Komplian, then come back.', 'komplian-sales-os-connector' ),
+			button: __( 'Contact us', 'komplian-sales-os-connector' ),
 			icon: 'feedback'
 		},
 		calendar: {
 			list: data.calendars || [],
-			title: __( 'Komplian calendar', 'komplian' ),
-			pick: __( 'Calendar', 'komplian' ),
-			none: __( 'Your workspace has no booking calendars yet. Create one in Komplian, then come back.', 'komplian' ),
-			button: __( 'Book a time', 'komplian' ),
+			title: __( 'Komplian calendar', 'komplian-sales-os-connector' ),
+			pick: __( 'Calendar', 'komplian-sales-os-connector' ),
+			none: __( 'Your workspace has no booking calendars yet. Create one in Komplian, then come back.', 'komplian-sales-os-connector' ),
+			button: __( 'Book a time', 'komplian-sales-os-connector' ),
 			icon: 'calendar-alt'
 		}
 	};
 
 	function controls( kind, attributes, setAttributes ) {
 		var meta = KINDS[ kind ];
-		var options = [ { value: '', label: __( 'Choose…', 'komplian' ) } ].concat(
+		var options = [ { value: '', label: __( 'Choose…', 'komplian-sales-os-connector' ) } ].concat(
 			meta.list.map( function ( item ) {
 				return { value: item.slug, label: item.label };
 			} )
@@ -63,11 +63,11 @@
 			} ),
 			el( SelectControl, {
 				key: 'display',
-				label: __( 'How it shows', 'komplian' ),
+				label: __( 'How it shows', 'komplian-sales-os-connector' ),
 				value: attributes.display,
 				options: [
-					{ value: 'inline', label: __( 'In the page', 'komplian' ) },
-					{ value: 'button', label: __( 'A button that opens it over the page', 'komplian' ) }
+					{ value: 'inline', label: __( 'In the page', 'komplian-sales-os-connector' ) },
+					{ value: 'button', label: __( 'A button that opens it over the page', 'komplian-sales-os-connector' ) }
 				],
 				onChange: function ( display ) {
 					setAttributes( { display: display } );
@@ -79,7 +79,7 @@
 			children.push(
 				el( TextControl, {
 					key: 'label',
-					label: __( 'Button text', 'komplian' ),
+					label: __( 'Button text', 'komplian-sales-os-connector' ),
 					value: attributes.label,
 					placeholder: meta.button,
 					onChange: function ( label ) {
@@ -129,9 +129,9 @@
 				body = el(
 					'p',
 					null,
-					__( 'Connect this site to Komplian first (Settings → Komplian).', 'komplian' ),
+					__( 'Connect this site to Komplian first (Settings → Komplian).', 'komplian-sales-os-connector' ),
 					data.settingsUrl ? ' ' : null,
-					data.settingsUrl ? el( ExternalLink, { href: data.settingsUrl }, __( 'Open the settings', 'komplian' ) ) : null
+					data.settingsUrl ? el( ExternalLink, { href: data.settingsUrl }, __( 'Open the settings', 'komplian-sales-os-connector' ) ) : null
 				);
 			} else if ( ! meta.list.length ) {
 				body = el( 'p', null, meta.none );

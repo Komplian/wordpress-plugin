@@ -37,7 +37,7 @@ class Komplian_Seo {
 				'get_callback'    => array( __CLASS__, 'read' ),
 				'update_callback' => array( __CLASS__, 'write' ),
 				'schema'          => array(
-					'description' => __( 'SEO title and description, written into Yoast SEO or Rank Math.', 'komplian' ),
+					'description' => __( 'SEO title and description, written into Yoast SEO or Rank Math.', 'komplian-sales-os-connector' ),
 					'type'        => 'object',
 					'context'     => array( 'edit' ),
 					'properties'  => array(
@@ -83,7 +83,7 @@ class Komplian_Seo {
 	 */
 	public static function write( $value, $post ) {
 		if ( ! $post instanceof WP_Post || ! current_user_can( 'edit_post', $post->ID ) ) {
-			return new WP_Error( 'rest_cannot_edit', __( 'You cannot edit this post.', 'komplian' ), array( 'status' => rest_authorization_required_code() ) );
+			return new WP_Error( 'rest_cannot_edit', __( 'You cannot edit this post.', 'komplian-sales-os-connector' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 		$title       = isset( $value['title'] ) ? sanitize_text_field( $value['title'] ) : '';
 		$description = isset( $value['description'] ) ? sanitize_textarea_field( $value['description'] ) : '';

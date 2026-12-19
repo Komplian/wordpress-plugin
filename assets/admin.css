@@ -21,11 +21,6 @@
 	margin: 16px 0;
 }
 
-.komplian .komplian-role legend {
-	font-weight: 600;
-	margin-bottom: 8px;
-}
-
 .komplian .komplian-status {
 	align-items: center;
 	display: flex;

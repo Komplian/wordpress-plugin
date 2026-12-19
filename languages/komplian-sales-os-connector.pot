@@ -1,0 +1,409 @@
+# Copyright (C) 2026 Komplian
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-19T17:03:00+00:00\n"
+"Project-Id-Version: Komplian Sales OS Connector 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/komplian\n"
+"X-Domain: komplian-sales-os-connector\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: komplian.php:3
+msgid "Komplian Sales OS Connector"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: komplian.php:4
+msgid "https://komplian.com/integrations"
+msgstr ""
+
+#. Description of the plugin
+#: komplian.php:5
+msgid "Connect your WordPress to Komplian: the AI chat and website button, your forms and booking calendars as blocks, and the articles Kai writes published on your blog with their SEO title."
+msgstr ""
+
+#. Author of the plugin
+#: komplian.php:9
+msgid "Komplian"
+msgstr ""
+
+#. Author URI of the plugin
+#: komplian.php:10
+msgid "https://komplian.com"
+msgstr ""
+
+#: includes/class-komplian-admin.php:40
+msgid "Settings"
+msgstr ""
+
+#: includes/class-komplian-admin.php:81
+msgid "Finish in the Komplian window…"
+msgstr ""
+
+#: includes/class-komplian-admin.php:99
+msgid "Komplian is installed."
+msgstr ""
+
+#: includes/class-komplian-admin.php:100
+msgid "Connect this site to your Komplian workspace to show your chat, forms and calendars, and to publish Kai's articles here."
+msgstr ""
+
+#: includes/class-komplian-admin.php:102
+#: includes/class-komplian-admin.php:183
+msgid "Connect with Komplian"
+msgstr ""
+
+#: includes/class-komplian-admin.php:113
+msgid "Your site is connected to Komplian."
+msgstr ""
+
+#: includes/class-komplian-admin.php:114
+msgid "Your site is disconnected from Komplian. Your posts stay where they are."
+msgstr ""
+
+#: includes/class-komplian-admin.php:115
+msgid "Read again from Komplian."
+msgstr ""
+
+#: includes/class-komplian-admin.php:116
+msgid "That connection expired or was started by somebody else. Start it again."
+msgstr ""
+
+#: includes/class-komplian-admin.php:117
+msgid "Komplian could not finish the connection. Try again in a moment."
+msgstr ""
+
+#: includes/class-komplian-admin.php:118
+msgid "This site was disconnected from Komplian."
+msgstr ""
+
+#: includes/class-komplian-admin.php:133
+msgid "Application passwords are off on this site (a security plugin or your host turned them off, or the site is not on https), so Komplian cannot publish here. Everything else works."
+msgstr ""
+
+#: includes/class-komplian-admin.php:134
+msgid "The Komplian user had become an administrator, so Komplian refused it. Connect again: it will be an Author."
+msgstr ""
+
+#: includes/class-komplian-admin.php:135
+msgid "The Komplian user cannot publish posts or upload images here."
+msgstr ""
+
+#: includes/class-komplian-admin.php:136
+msgid "Your workspace already publishes on another blog. Disconnect that one in Komplian (Social → Your blog) and connect again."
+msgstr ""
+
+#: includes/class-komplian-admin.php:137
+msgid "Komplian could not sign in to this site with the Komplian user. Your host may block the Authorization header."
+msgstr ""
+
+#: includes/class-komplian-admin.php:138
+msgid "Komplian could not reach this site from the internet."
+msgstr ""
+
+#: includes/class-komplian-admin.php:140
+msgid "Komplian does not publish on this blog."
+msgstr ""
+
+#: includes/class-komplian-admin.php:169
+msgid "Connect this site to Komplian"
+msgstr ""
+
+#: includes/class-komplian-admin.php:170
+msgid "Komplian opens in a small window over this page: sign in, or create your account, and choose the workspace. Then:"
+msgstr ""
+
+#: includes/class-komplian-admin.php:172
+msgid "Your AI chat and website button can show on every page."
+msgstr ""
+
+#: includes/class-komplian-admin.php:173
+msgid "Your forms and booking calendars become blocks and shortcodes."
+msgstr ""
+
+#: includes/class-komplian-admin.php:174
+msgid "The articles you approve in Komplian are published here, with their SEO title and description in Yoast SEO or Rank Math."
+msgstr ""
+
+#: includes/class-komplian-admin.php:180
+msgid "To publish your articles, the plugin creates a user of its own, called Komplian, with the Author role. Komplian can only write, publish and edit its own posts and upload their images. It cannot change settings, plugins, themes or users, nor publish scripts or other unfiltered HTML."
+msgstr ""
+
+#: includes/class-komplian-admin.php:181
+msgid "The Komplian user cannot log in: Komplian uses it only through an application password, which you can revoke here, with «Disconnect», or in its profile."
+msgstr ""
+
+#: includes/class-komplian-admin.php:185
+msgid "Komplian opened in a small window: sign in, or create your account there, and approve. This page updates by itself."
+msgstr ""
+
+#: includes/class-komplian-admin.php:186
+msgid "Show the window"
+msgstr ""
+
+#. translators: %s: the Komplian workspace's name.
+#: includes/class-komplian-admin.php:208
+#, php-format
+msgid "Connected to %s"
+msgstr ""
+
+#: includes/class-komplian-admin.php:211
+msgid "Open Komplian"
+msgstr ""
+
+#: includes/class-komplian-admin.php:215
+msgid "Chat and website button"
+msgstr ""
+
+#: includes/class-komplian-admin.php:217
+msgid "Your workspace has not published its chat or its website button yet. Do it in Komplian, in the AI agent's Widget Studio."
+msgstr ""
+
+#: includes/class-komplian-admin.php:225
+msgid "Show the chat and the website button on every page"
+msgstr ""
+
+#: includes/class-komplian-admin.php:226
+msgid "Show the website button on every page"
+msgstr ""
+
+#: includes/class-komplian-admin.php:230
+msgid "What the button offers (chat, calendar, form, WhatsApp…) is chosen in Komplian, in Widget Studio."
+msgstr ""
+
+#: includes/class-komplian-admin.php:232
+msgid "Your chat only answers on the domains listed in Widget Studio, and this site is not one of them. Add it there."
+msgstr ""
+
+#: includes/class-komplian-admin.php:234
+msgid "Save"
+msgstr ""
+
+#: includes/class-komplian-admin.php:240
+msgid "Forms and calendars"
+msgstr ""
+
+#: includes/class-komplian-admin.php:241
+msgid "In the block editor, add the «Komplian form» or «Komplian calendar» block. In other editors and page builders, use a shortcode:"
+msgstr ""
+
+#: includes/class-komplian-admin.php:242
+msgid "No published forms yet."
+msgstr ""
+
+#: includes/class-komplian-admin.php:243
+msgid "No booking calendars yet."
+msgstr ""
+
+#: includes/class-komplian-admin.php:244
+msgid "Add display=\"button\" label=\"…\" to show a button that opens it over the page."
+msgstr ""
+
+#: includes/class-komplian-admin.php:248
+msgid "Blog"
+msgstr ""
+
+#: includes/class-komplian-admin.php:250
+msgid "The articles you approve in Komplian (Social → Your blog) are published here by the Komplian user."
+msgstr ""
+
+#: includes/class-komplian-admin.php:256
+msgid "Install Yoast SEO or Rank Math and each article also gets its SEO title and description."
+msgstr ""
+
+#: includes/class-komplian-admin.php:257
+msgid "Each article also gets its SEO title and description in your SEO plugin."
+msgstr ""
+
+#: includes/class-komplian-admin.php:263
+msgid "Rank Math is not set up yet, so your pages show no SEO title or description, not even the ones Komplian writes. Finish its setup wizard (connect a Rank Math account or skip that step) and they will show."
+msgstr ""
+
+#: includes/class-komplian-admin.php:265
+msgid "Open the Rank Math wizard"
+msgstr ""
+
+#: includes/class-komplian-admin.php:276
+msgid "Shop"
+msgstr ""
+
+#: includes/class-komplian-admin.php:277
+msgid "Connect WooCommerce in Komplian (Integrations → WooCommerce) and the AI agent answers about your products and orders."
+msgstr ""
+
+#: includes/class-komplian-admin.php:278
+msgid "Connect the shop in Komplian"
+msgstr ""
+
+#: includes/class-komplian-admin.php:286
+msgid "Read again from Komplian"
+msgstr ""
+
+#: includes/class-komplian-admin.php:288
+msgid "Disconnect this site from Komplian? Your posts stay where they are."
+msgstr ""
+
+#: includes/class-komplian-admin.php:291
+msgid "Disconnect"
+msgstr ""
+
+#: includes/class-komplian-connection.php:154
+msgid "You cannot connect this site."
+msgstr ""
+
+#: includes/class-komplian-connection.php:380
+msgid "You cannot do this."
+msgstr ""
+
+#: includes/class-komplian-connection.php:419
+msgid "You cannot disconnect this site."
+msgstr ""
+
+#: includes/class-komplian-embeds.php:213
+#: assets/editor.js:33
+msgid "Contact us"
+msgstr ""
+
+#: includes/class-komplian-embeds.php:213
+#: assets/editor.js:41
+msgid "Book a time"
+msgstr ""
+
+#: includes/class-komplian-languages.php:40
+msgid "The article's language, filed in Polylang or WPML when the site has it."
+msgstr ""
+
+#: includes/class-komplian-languages.php:81
+#: includes/class-komplian-seo.php:86
+msgid "You cannot edit this post."
+msgstr ""
+
+#: includes/class-komplian-seo.php:40
+msgid "SEO title and description, written into Yoast SEO or Rank Math."
+msgstr ""
+
+#: includes/class-komplian-service-user.php:144
+msgid "Publishes the articles you approve in Komplian. It cannot log in: Komplian uses it only through its application password."
+msgstr ""
+
+#: includes/class-komplian-service-user.php:175
+msgid "This WordPress has no application passwords."
+msgstr ""
+
+#: includes/class-komplian-service-user.php:178
+msgid "Application passwords are turned off on this site (a security plugin or your host turned them off, or the site is not on https)."
+msgstr ""
+
+#: includes/class-komplian-service-user.php:223
+msgid "This user is used by Komplian and cannot log in."
+msgstr ""
+
+#: assets/editor.js:30
+msgid "Komplian form"
+msgstr ""
+
+#: assets/editor.js:31
+msgid "Form"
+msgstr ""
+
+#: assets/editor.js:32
+msgid "Your workspace has no published forms yet. Publish one in Komplian, then come back."
+msgstr ""
+
+#: assets/editor.js:38
+msgid "Komplian calendar"
+msgstr ""
+
+#: assets/editor.js:39
+msgid "Calendar"
+msgstr ""
+
+#: assets/editor.js:40
+msgid "Your workspace has no booking calendars yet. Create one in Komplian, then come back."
+msgstr ""
+
+#: assets/editor.js:48
+msgid "Choose…"
+msgstr ""
+
+#: assets/editor.js:66
+msgid "How it shows"
+msgstr ""
+
+#: assets/editor.js:69
+msgid "In the page"
+msgstr ""
+
+#: assets/editor.js:70
+msgid "A button that opens it over the page"
+msgstr ""
+
+#: assets/editor.js:82
+msgid "Button text"
+msgstr ""
+
+#: assets/editor.js:132
+msgid "Connect this site to Komplian first (Settings → Komplian)."
+msgstr ""
+
+#: assets/editor.js:134
+msgid "Open the settings"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block title"
+msgid "Komplian calendar"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block description"
+msgid "One of your Komplian booking calendars, in the page or behind a button."
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "booking"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "appointment"
+msgstr ""
+
+#: blocks/calendar/block.json
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "komplian"
+msgstr ""
+
+#: blocks/form/block.json
+msgctxt "block title"
+msgid "Komplian form"
+msgstr ""
+
+#: blocks/form/block.json
+msgctxt "block description"
+msgid "One of your Komplian forms, in the page or behind a button."
+msgstr ""
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr ""

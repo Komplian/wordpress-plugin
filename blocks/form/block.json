@@ -7,7 +7,7 @@
 	"icon": "feedback",
 	"description": "One of your Komplian forms, in the page or behind a button.",
 	"keywords": [ "form", "contact", "komplian" ],
-	"textdomain": "komplian",
+	"textdomain": "komplian-sales-os-connector",
 	"attributes": {
 		"slug": { "type": "string", "default": "" },
 		"display": { "type": "string", "enum": [ "inline", "button" ], "default": "inline" },
