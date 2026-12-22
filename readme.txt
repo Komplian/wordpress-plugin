@@ -12,7 +12,7 @@ Connect your site to Komplian: the AI chat, your forms and booking calendars as 
 
 == Description ==
 
-[Komplian](https://komplian.com) is the Autonomous Sales OS: one record per customer, shared by the inbox, contacts, calendar, forms, flows and the AI agent that answers on your channels.
+[Komplian](https://komplian.com) is the AI Sales OS: one record per customer, shared by the inbox, contacts, calendar, forms, flows and the AI agent that answers on your channels.
 
 This plugin brings Komplian to your WordPress site with one click.
 
